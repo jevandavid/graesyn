@@ -317,7 +317,8 @@ const HEART='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5
    main/todos/<id> = {done, note, t?}
    photos/<id>     = "data:image/jpeg;base64,..."                                                  */
 const ROOT="trips/napa-2026";
-const S={main:LS.get("napa.main",{}),photos:LS.get("napa.photos",{}),db:LS.get("napa.db",""),status:"local",outbox:LS.get("napa.outbox",[])};
+const DEFAULT_DB="https://napa-2026-5ba17-default-rtdb.firebaseio.com";
+const S={main:LS.get("napa.main",{}),photos:LS.get("napa.photos",{}),db:LS.get("napa.db","")||"",status:"local",outbox:LS.get("napa.outbox",[])};
 let me=LS.get("napa.me","");
 const listeners=new Set();
 let renderQueued=false;
@@ -755,6 +756,7 @@ function wineSheet(id,stop,photoFirst){
 (function boot(){
   const m=location.hash.match(/db=([^&]+)/);
   if(m){useDb(decodeURIComponent(m[1]),{silent:true});history.replaceState(null,"",location.pathname+location.search);toast("Connected to the group list")}
+  else if(LS.get("napa.db",null)===null) useDb(DEFAULT_DB,{silent:true}); /* first open: join the group database, uploading anything logged on this phone */
   else if(S.db) connect();
   if(S.outbox.length) flush();
   render();
