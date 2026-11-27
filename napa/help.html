@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,shrink-to-fit=no">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Napa Field Guide</title>
+<meta name="theme-color" content="#7B1E3A">
+<script>
+(function(){function fit(){var de=document.documentElement;de.style.zoom="";if(!window.matchMedia||!matchMedia("(pointer:coarse)").matches)return;var sw=Math.min(screen.width,screen.height);if(innerWidth>innerHeight)sw=Math.max(screen.width,screen.height);var r=de.clientWidth/sw;if(r>1.1&&r<4)de.style.zoom=r.toFixed(3)}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)})})();
+</script>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column, sticky back bar, numbered sections only where the order is real (the tasting steps). */
+:root{
+  --bg:#F4F2F3; --surface:#FFFFFF; --ink:#251C22; --muted:#5A4D55; --line:#E3DCE0; --chip:#F0E9ED;
+  --claret:#7B1E3A; --claret-ink:#FFFFFF; --claret-soft:#F6E4EA; --leaf:#4F6B45; --leaf-soft:#E5EDE1; --gold:#B7862C;
+  --f-display:"Bricolage Grotesque",ui-rounded,system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141015; --surface:#221A23; --ink:#FBF5F8; --muted:#CDBFC6; --line:#4A3B47; --chip:#33283A;
+  --claret:#D65E80; --claret-ink:#1A0F14; --claret-soft:#3A2030; --leaf:#9BBB8C; --leaf-soft:#25301F; --gold:#E2B451; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141015; --surface:#221A23; --ink:#FBF5F8; --muted:#CDBFC6; --line:#4A3B47; --chip:#33283A;
+  --claret:#D65E80; --claret-ink:#1A0F14; --claret-soft:#3A2030; --leaf:#9BBB8C; --leaf-soft:#25301F; --gold:#E2B451; color-scheme:dark}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;overflow-x:hidden;max-width:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--claret)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
+.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 14px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none}
+.bar b{font:800 20px/1.1 var(--f-display)}
+main .wrap{display:flex;flex-direction:column;gap:22px;padding-block:20px 48px}
+.hero{background:var(--claret);color:var(--claret-ink);border-radius:20px;padding:22px 20px;display:flex;flex-direction:column;gap:8px}
+.hero .eyebrow{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.hero h1{font:800 34px/1.05 var(--f-display);margin:0;text-wrap:balance}
+.hero p{margin:0;font-size:17px}
+h2{font:800 26px/1.15 var(--f-display);margin:8px 0 0;text-wrap:balance}
+.lede{margin:-12px 0 0;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card h3{font:700 20px/1.2 var(--f-display);margin:0 0 6px}
+.card p{margin:0}
+.card ul,.card ol{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.steps li::before{content:counter(s);font:800 28px/1 var(--f-display);color:var(--claret)}
+.steps b{display:block;font:700 19px/1.2 var(--f-display);margin-bottom:2px}
+.say{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.say div{background:var(--chip);border-radius:12px;padding:10px 12px}
+.say q{font-weight:600}
+.say q::before{content:"“"} .say q::after{content:"”"}
+.say small{display:block;color:var(--muted);font-size:14.5px;margin-top:2px}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:3px 8px;background:var(--claret-soft);color:var(--claret);margin-bottom:6px}
+.tag.ok{background:var(--leaf-soft);color:var(--leaf)}
+.stars{color:var(--gold);letter-spacing:2px;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl td{padding:10px 0;border-top:1px solid var(--line);vertical-align:top}
+.tbl tr:first-child td{border-top:0}
+.tbl td:first-child{width:96px;padding-right:12px}
+.mono{font-family:var(--f-mono);font-size:15px;user-select:all}
+.foot{color:var(--muted);font-size:14.5px;text-align:center}
+.app-ui{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:26px;border:1px solid var(--line);border-radius:8px;padding:0 6px;font-size:13px;font-weight:700;background:var(--surface);vertical-align:1px}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="./">← Back to the app</a>
+  <b>Field Guide</b>
+</div></header>
+
+<main><div class="wrap">
+
+<section class="hero">
+  <span class="eyebrow">Emergency use only</span>
+  <h1>How to sound like you know what you’re drinking</h1>
+  <p>A field guide for four adults with strong opinions and no formal training. Read before each tasting. Don’t read aloud at the tasting.</p>
+</section>
+
+<h2>Using the app</h2>
+<p class="lede">The 30-second version, for when someone asks “wait, how does this work” at the bar.</p>
+<div class="stack">
+  <div class="card"><h3>Log every pour</h3><p>Tap <b>Add wine</b>, snap the label, type the name. It already knows which winery you’re at. One person can log for the whole table.</p></div>
+  <div class="card"><h3>Everyone rates</h3><ul>
+    <li><span class="stars">★★★★★</span> 1 to 5 stars each. Tap the same star again to clear it.</li>
+    <li><span class="app-ui">🛒</span> “I would buy a bottle.” A statement of intent, not a legal commitment.</li>
+    <li><span class="app-ui">♥</span> Your favorite of that stop. One per person per winery. Choose wisely.</li>
+    <li><b>Tasting notes</b> opens the flavor tags and a notes field for each person.</li></ul></div>
+  <div class="card"><h3>Check the scoreboard</h3><p><b>Ranking</b> shows the group ranking, the buy list and everyone’s top pick. Use it to settle arguments. Ignore it when you’re losing.</p></div>
+  <div class="card"><h3>It all syncs</h3><p>The pill at the top says <b>Live</b> when the four phones are connected. If it says <b>Offline</b>, keep logging. It catches up when signal returns, probably somewhere around the Silverado Trail.</p></div>
+</div>
+
+<h2>The five S’s of tasting</h2>
+<p class="lede">Do these in order. Nobody is checking, but the order is real.</p>
+<ol class="steps">
+  <li><div><b>See</b>Tilt the glass over something white. Say “nice color.” This is always true.</div></li>
+  <li><div><b>Swirl</b>Keep the base on the table until you’ve proven you can do it without redecorating the château.</div></li>
+  <li><div><b>Sniff</b>Short sniffs, nose fully in the glass. Close your eyes if you want to look like you’re receiving a message.</div></li>
+  <li><div><b>Sip</b>Hold it in your mouth for a few seconds and let it coat everything. Optional: slurp a little air in. Very professional, sounds like a broken straw.</div></li>
+  <li><div><b>Savor (or spit)</b>Count how long the flavor lasts. That’s the “finish.” Long finish good. We have a private driver, so spitting is a lifestyle choice, not a requirement.</div></li>
+</ol>
+
+<h2>Things to say, by grape</h2>
+<p class="lede">Pick one line, say it slowly, then nod at the glass like it agreed with you.</p>
+<div class="stack">
+  <div class="card"><span class="tag">Sparkling</span><h3>Domaine Carneros territory</h3>
+    <div class="say">
+      <div><q>Really fine bubbles.</q><small>Small, persistent bubbles are the sign of quality. You will be right.</small></div>
+      <div><q>I get brioche. Toasted brioche.</q><small>From time aging on the yeast. Works for almost any good sparkling.</small></div>
+      <div><q>Is this Blanc de Blancs?</q><small>All Chardonnay grapes. If they say yes, look pleased with yourself.</small></div>
+    </div></div>
+  <div class="card"><span class="tag">Pinot Noir</span><h3>The reason we picked Domaine Carneros</h3>
+    <div class="say">
+      <div><q>Bright red cherry, a little earth.</q><small>The classic Carneros Pinot description. Cool, foggy region, lighter body.</small></div>
+      <div><q>So silky.</q><small>Pinot has soft tannins. You’ll sound right every time.</small></div>
+      <div><q>Is there any forest floor in here?</q><small>Means mushroom and damp leaves. A compliment, somehow.</small></div>
+    </div></div>
+  <div class="card"><span class="tag">Chardonnay</span><h3>Far Niente’s other famous wine</h3>
+    <div class="say">
+      <div><q>Is this one oaky or more crisp?</q><small>The safest question in Napa. Let them talk.</small></div>
+      <div><q>Great balance of fruit and acidity.</q><small>Said by every wine critic since the invention of wine critics.</small></div>
+      <div><q>Did this go through malolactic?</q><small>The step that makes Chardonnay buttery. Far Niente famously skips it, so be ready to look like you knew that.</small></div>
+    </div></div>
+  <div class="card"><span class="tag">Cabernet Sauvignon</span><h3>Oakville and Quintessa, the main event</h3>
+    <div class="say">
+      <div><q>Blackcurrant, a little cedar.</q><small>Cassis and cedar are the textbook Napa Cab notes.</small></div>
+      <div><q>The tannins are really integrated.</q><small>Means smooth, not drying. Use it on the library wines.</small></div>
+      <div><q>How long would you lay this down?</q><small>Means “how many years should I wait.” The answer is always “it’s drinking beautifully now, but…”</small></div>
+    </div></div>
+</div>
+
+<h2>Know before you go</h2>
+<div class="stack">
+  <div class="card"><span class="tag">Fri 4:00 PM</span><h3>Domaine Carneros</h3><p>Founded by the Champagne house Taittinger, which is why the château looks like it got lost on the way to Reims. Their flagship sparkling is <b>Le Rêve</b>, and their top Pinot is <b>The Famous Gate</b>. Ask about both.</p></div>
+  <div class="card"><span class="tag">Sat 10:15 AM</span><h3>Far Niente</h3><p>“Far niente” is Italian for “without a care,” which is the entire weekend plan. Historic stone winery from 1885, restored in the late 1970s. There are caves and a famous classic-car collection. Do not attempt to drive any of them. We have Apex.</p></div>
+  <div class="card"><span class="tag">Sat 12:15 PM</span><h3>Auberge du Soleil</h3><p>The view is the main course. One glass, eat something, wrap by 1:30. Recommended line: “We should come back and stay here,” said by everyone, with zero follow-through.</p></div>
+  <div class="card"><span class="tag">Sat 3:15 PM</span><h3>Quintessa</h3><p>One estate, one main blend made from several Bordeaux grapes, farmed biodynamically. Expect questions about soil and moon cycles. Recommended response: “Fascinating,” with a slow nod. Ask about the barrel samples. That’s wine that isn’t finished yet, so you can say “this will be amazing in a few years” and never be proven wrong.</p></div>
+</div>
+
+<h2>Weekend rules</h2>
+<div class="card"><ol>
+  <li>No fourth winery on Saturday. Not even a small one. Not even “just to look.”</li>
+  <li>Water between every tasting. The SUV has room for a case of it.</li>
+  <li>No perfume or cologne at tastings. Everyone else is trying to smell the wine.</li>
+  <li>Hold the glass by the stem. Holding the bowl warms the wine and also tells the room something.</li>
+  <li>Joining a wine club takes a 24-hour cooling-off period and a group vote.</li>
+  <li>Shipping is cheaper than a checked bag full of anxiety. Ask each winery about shipping to Nevada.</li>
+  <li>Nobody says “notes of” more than three times per hour.</li>
+</ol></div>
+
+<h2>Translation table</h2>
+<p class="lede">What the host says, and what it means.</p>
+<div class="card"><table class="tbl">
+  <tr><td><b>“Structured”</b></td><td>It has a lot going on. Probably expensive.</td></tr>
+  <tr><td><b>“Approachable”</b></td><td>Easy to drink. Also probably expensive.</td></tr>
+  <tr><td><b>“Allocated”</b></td><td>You have to join a list to buy it. Very expensive.</td></tr>
+  <tr><td><b>“Library wine”</b></td><td>Old vintage they’ve been saving. Extremely expensive, and you’re lucky to taste it.</td></tr>
+  <tr><td><b>“Dry”</b></td><td>Not sweet. It doesn’t mean it feels dry; that’s tannin.</td></tr>
+  <tr><td><b>“Minerality”</b></td><td>Tastes a bit like wet rocks. Somehow a compliment.</td></tr>
+  <tr><td><b>“Shall I add it to your order?”</b></td><td>Check the group ranking first.</td></tr>
+</table></div>
+
+<h2>If things go sideways</h2>
+<div class="card"><table class="tbl">
+  <tr><td>Apex 24/7</td><td><span class="mono">1-888-546-6120</span><br><span style="color:var(--muted);font-size:15px">Reservation #93765 · ours until 6:45 PM</span></td></tr>
+  <tr><td>Quintessa</td><td><span class="mono">707-286-2730</span><br><span style="color:var(--muted);font-size:15px">If we’re running more than 15 minutes late</span></td></tr>
+  <tr><td>Far Niente</td><td><span class="mono">707-944-2861</span></td></tr>
+  <tr><td>Auberge</td><td><span class="mono">707-963-1211</span></td></tr>
+  <tr><td>El Dorado</td><td><span class="mono">707-996-3030</span></td></tr>
+</table></div>
+
+<p class="foot">Facts about the wineries come from general knowledge. If the host says otherwise, the host wins.<br><a href="./">Back to the app</a></p>
+</div></main>
+</body>
+</html>

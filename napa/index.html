@@ -79,6 +79,9 @@ nav.tabs button{background:none;border:0;display:flex;flex-direction:column;alig
 nav.tabs button svg{width:26px;height:26px}
 nav.tabs button[aria-selected="true"]{color:var(--claret)}
 
+.helpcard{display:flex;align-items:center;gap:12px;justify-content:space-between;text-decoration:none;color:var(--ink)}
+.helpcard b{font:700 19px/1.2 var(--f-display)}
+#helpPill{text-decoration:none;color:var(--ink);font-weight:800;min-width:40px;justify-content:center}
 h2.sec{font:700 15px/1 var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:6px 0 -6px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
 .mono{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums}
@@ -213,6 +216,7 @@ ol.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;f
   <div class="brand"><h1>Napa &amp; Sonoma</h1><small id="subtitle">Nov 27–29</small></div>
   <button class="pill" id="syncPill" type="button"><span class="dot" id="syncDot"></span><span id="syncTxt">Local</span></button>
   <button class="pill" id="mePill" type="button">Who?</button>
+  <a class="pill" id="helpPill" href="help.html" aria-label="Help: the field guide" title="For when someone says “terroir” and looks at you">?</a>
 </div></header>
 
 <main><div class="wrap" id="view"></div></main>
@@ -239,51 +243,52 @@ const PLAN=[
 ];
 const EV=[
  {id:"fly1",s:"2026-11-27T12:20",e:"2026-11-27T13:55",t:"Fly LAS → OAK",sub:"Departs 12:20 PM · lands 1:55 PM",st:"ok",
-  notes:["After landing: pick up the rental and head straight to Carneros.","Plan on about an hour to Domaine Carneros; more with holiday traffic."]},
- {id:"drive1",s:"2026-11-27T13:55",e:"2026-11-27T16:00",t:"Rental car → wine country",sub:"Straight to the winery, hotel after",st:"ok",
-  notes:["Target: leave OAK rental lot by about 2:45 PM to be at the winery for 4:00."]},
+  notes:["Oakland won because the mission is simple: less airport and bridge nonsense, more wine-country time.","After landing: rental car, then straight to Carneros. About an hour, more with holiday traffic."]},
+ {id:"drive1",s:"2026-11-27T13:55",e:"2026-11-27T16:00",t:"Rental car → wine country",sub:"Winery first, hotel after",st:"ok",
+  notes:["Checking into the hotel sober felt unnecessarily traditional.","Target: out of the OAK rental lot by about 2:45 PM to make 4:00."]},
  {id:"dc",s:"2026-11-27T16:00",e:"2026-11-27T17:30",t:"Domaine Carneros",sub:"Daily Tasting · 4 guests",st:"ok",wine:true,
   conf:"TOCK-R-93HDIS86",addr:"1240 Duhig Rd, Napa, CA 94559",url:"https://www.domainecarneros.com/",
-  notes:["Château, vineyard views, sparkling and Pinot Noir.","We came for the Pinot Noir as much as the bubbles.","Ask about food pairings and tasting add-ons."]},
+  notes:["Official wine-country kickoff. Château, vineyard views, sparkling and Pinot Noir.","We came for the Pinot as much as the bubbles.","Open question: how long before someone confidently says “cherry, earth and minerality.” Over/under is 11 minutes.","Ask about food pairings and tasting add-ons."]},
  {id:"lodge1",s:"2026-11-27T17:45",e:"2026-11-27T18:30",t:"Check in · The Lodge",sub:"Unpack, freshen up",st:"ok",
-  addr:"1325 Broadway, Sonoma, CA 95476",url:"https://www.thelodgeatsonoma.com/",notes:["Home base for both nights."]},
- {id:"plaza",s:"2026-11-27T18:30",e:"2026-11-27T19:40",t:"Sonoma Plaza",sub:"Walk, holiday lights, a cocktail. No agenda.",st:"loose",
-  notes:["Leave the Plaza by 7:35 for El Dorado Kitchen (it’s on the Plaza, 1st St W)."]},
+  addr:"1325 Broadway, Sonoma, CA 95476",url:"https://www.thelodgeatsonoma.com/",notes:["Briefly admire the room we’ll spend very little waking time in.","Home base for both nights."]},
+ {id:"plaza",s:"2026-11-27T18:30",e:"2026-11-27T19:40",t:"Sonoma Plaza",sub:"Holiday lights, a cocktail. No agenda. No clipboard.",st:"loose",
+  notes:["This app counts as a clipboard. Put it away.","Head to El Dorado Kitchen by 7:35 (it’s right on the Plaza, 1st St W)."]},
  {id:"edk",s:"2026-11-27T19:45",e:"2026-11-27T21:30",t:"El Dorado Kitchen",sub:"Dinner · table for 4 · à la carte",st:"ok",wine:true,
   conf:"2110482506",phone:"707-996-3030",addr:"405 1st St W, Sonoma, CA 95476",url:"https://eldoradosonoma.com/el-dorado-kitchen/",
-  notes:["Great atmosphere, strong wine list. Everyone orders what they want."]},
+  notes:["Great atmosphere, strong wine list, everyone orders whatever they want.","No tasting menu. Nobody needs a three-hour interpretation of a carrot after traveling all afternoon."]},
 
  {id:"apex",s:"2026-11-28T08:45",e:"2026-11-28T10:15",t:"Apex pickup at The Lodge",sub:"Premium SUV · 8:45 AM",st:"ok",
   conf:"93765",phone:"1-888-546-6120",url:"https://www.apexlimoservice.com/",
-  notes:["Booked 8:45 AM – 6:45 PM. Return to The Lodge by 6:45 PM.","Overtime is $125/hour after 6:45 PM, billed in 30-minute blocks.","Total $1,250. 24/7 line above."]},
+  notes:["Today everybody drinks equally and offers completely unqualified opinions about tannins.","Booked 8:45 AM – 6:45 PM. Overtime is $125/hour after that, billed in 30-minute blocks. The meter is the real designated driver.","Total $1,250. 24/7 line above."]},
  {id:"fn",s:"2026-11-28T10:15",e:"2026-11-28T11:45",t:"Far Niente",sub:"Great Hall Heritage tour & tasting · ~90 min",st:"ok",wine:true,
   conf:"TOCK-R-TTI0IERW",phone:"707-944-2861",addr:"1350 Acacia Dr, Oakville, CA 94562",url:"https://farniente.com/visit-far-niente",
-  notes:["Winery and cave tour, then a seated tasting.","Chardonnay and Cabernet Sauvignon."]},
+  notes:["The classic Napa stop: historic stone winery, gardens, caves, Chardonnay, Cabernet.","Winery and cave tour, then a seated tasting. About 90 minutes.","There’s a classic-car collection. Admire. Do not ask for keys."]},
  {id:"ads",s:"2026-11-28T12:15",e:"2026-11-28T13:30",t:"Auberge du Soleil · The Bar",sub:"Lunch · 4 guests · wrap by 1:30",st:"ok",wine:true,
   conf:"TOCK-R-4ZYTPDS4",phone:"707-963-1211",addr:"180 Rutherford Hill Rd, Rutherford, CA 94573",url:"https://auberge.com/auberge-du-soleil/dine/the-bar/",
-  notes:["Requested a front-railing terrace table with the valley view. Indoor window table if the weather is bad. OK to wait briefly for the terrace.","Keep it to about 75 minutes. Target finish 1:30 PM.","Late cancel / no-show is $25 per person."]},
+  notes:["Requested a front-railing terrace table with the valley view. Indoor window table if the weather is bad. OK to wait briefly for the terrace.","Keep it to about 75 minutes. We are having lunch, not entering into a long-term relationship with the restaurant.","Late cancel / no-show is $25 per person."]},
  {id:"drift",s:"2026-11-28T13:30",e:"2026-11-28T15:15",t:"Easy Napa afternoon",sub:"Scenic drive toward Quintessa",st:"loose",
-  notes:["Photo stop if we want one.","No extra winery. We’re protecting the finale.","Be at the Quintessa gate by about 3:05 PM."]},
+  notes:["Scenic drive, maybe a photo. Intentionally unstructured.","No extra winery. No “we can totally squeeze one more in.” We’re protecting the finale.","Be at the Quintessa gate by about 3:05 PM."]},
  {id:"q",s:"2026-11-28T15:15",e:"2026-11-28T16:45",t:"Quintessa",sub:"Private Quintessential Experience · the finale",st:"ok",wine:true,
   phone:"707-286-2730",addr:"1601 Silverado Trail S, St. Helena, CA 94574",url:"https://www.quintessa.com/",
-  notes:["At the driveway press the directory button on the left; the concierge opens the gate.","Past the stop sign, straight on to the Visitor Center. Guest parking on the left.","Comfortable shoes: some paths are unpaved.","Running more than 15 minutes late? Call the number above.","Pavilion tasting, current vintages, library wines, barrel samples."]},
- {id:"done",s:"2026-11-28T16:45",e:"2026-11-28T18:00",t:"Napa complete. Head back.",sub:"No fourth winery. No mystery stop.",st:"loose",
-  notes:["Apex is ours until 6:45 PM, so there is cushion for traffic."]},
- {id:"lodge2",s:"2026-11-28T18:00",e:"2026-11-28T19:30",t:"Back at The Lodge",sub:"Relax, change, the “20-minute nap”",st:"loose"},
+  notes:["At the driveway press the directory button on the left; the concierge opens the gate.","Past the stop sign, straight on to the Visitor Center. Guest parking on the left.","Comfortable shoes: some paths are unpaved.","Running more than 15 minutes late? Call the number above.","Pavilion tasting, current vintages, library wines, barrel samples.","Expect to spend 90 minutes drinking excellent Cabernet and reconsidering every career decision that kept us from owning a vineyard."]},
+ {id:"done",s:"2026-11-28T16:45",e:"2026-11-28T18:00",t:"Napa complete. Head back.",sub:"Put the tasting glass down.",st:"loose",
+  notes:["No fourth winery. No mystery stop. No suddenly needing to “compare one more Cabernet.”","Apex is ours until 6:45 PM. No need to invent a stop just because the SUV is still ours."]},
+ {id:"lodge2",s:"2026-11-28T18:00",e:"2026-11-28T19:30",t:"Back at The Lodge",sub:"Relax, change, the “20-minute nap”",st:"loose",
+  notes:["The 20-minute nap that becomes a full system reboot. Set an alarm. Set two."]},
  {id:"dinner2",s:"2026-11-28T19:30",e:"2026-11-28T22:00",t:"Saturday dinner",sub:"Sonoma Plaza area · à la carte",st:"todo",wine:true,todo:"dinner",
-  notes:["Wanted: memorable atmosphere, excellent food, good cocktails and wine, relaxed after a full day."]},
+  notes:["Wanted: memorable atmosphere, excellent food, good cocktails and wine, relaxed after a full day.","We spent the day extensively researching grapes. Dinner doesn’t need a syllabus."]},
 
  {id:"slow",s:"2026-11-29T08:00",e:"2026-11-29T12:30",t:"Sleep in · breakfast · coffee",sub:"Enjoy the resort",st:"loose",
-  notes:["Discuss which wine purchase seemed like an excellent decision 24 hours ago."]},
+  notes:["No alarm unless necessary.","Agenda item one: discuss which wine purchase seemed like an excellent financial decision 24 hours earlier."]},
  {id:"leave",s:"2026-11-29T12:30",e:"2026-11-29T16:30",t:"Leave Sonoma → OAK",sub:"Drive, return rental car",st:"ok",
-  notes:["Leave between 12:30 and 1:00 PM. Plenty of time, no Amazing Race."]},
+  notes:["Leave between 12:30 and 1:00 PM. This is not an episode of The Amazing Race."]},
  {id:"fly2",s:"2026-11-29T16:30",e:"2026-11-29T18:05",t:"Fly OAK → LAS",sub:"Departs 4:30 PM · lands 6:05 PM",st:"ok",
-  notes:["Possibly carrying several bottles of wine."]}
+  notes:["Possibly carrying several bottles of wine. Definitely avoiding the credit-card app until Monday."]}
 ];
 const WINE_STOPS=[...EV.filter(e=>e.wine).map(e=>({id:e.id,name:e.t.replace(" · The Bar","")})),{id:"other",name:"Somewhere else"}];
 const DEFAULT_TODOS=[
- {id:"dinner",t:"Pick Saturday dinner",hint:"Ideas near the Plaza to check: the girl & the fig, Café La Haye, Oso Sonoma, Layla at MacArthur Place. Check they’re open and book a table for 4 around 7:30.",field:"Where we’re going"},
- {id:"dcpair",t:"Domaine Carneros food pairing / add-ons",hint:"Decide at check-in or ask the host.",field:"What we chose"}
+ {id:"dinner",t:"Pick Saturday dinner",hint:"Ideas near the Plaza to check: the girl & the fig, Café La Haye, Oso Sonoma, Layla at MacArthur Place. Check they’re open and book a table for 4 around 7:30. Whoever books it gets the good chair.",field:"Where we’re going"},
+ {id:"dcpair",t:"Domaine Carneros food pairing / add-ons",hint:"Decide at check-in. Whoever is hungriest has the deciding vote.",field:"What we chose"}
 ];
 const VARIETALS=["Sparkling","Brut Rosé","Blanc de Blancs","Chardonnay","Sauvignon Blanc","Pinot Noir","Cabernet Sauvignon","Red Blend","Merlot","Cabernet Franc","Zinfandel","Rosé","Dessert"];
 const NOTE_TAGS=["cherry","plum","blackberry","cassis","citrus","apple","pear","brioche","butter","oak","vanilla","earth","minerality","spice","tobacco","chocolate","floral","silky","big tannins","crisp","long finish"];
@@ -446,11 +451,11 @@ function nowCard(){
   const nxt=EV.find(e=>e.s>n);
   if(n<EV[0].s){
     return `<section class="now"><span class="label">Countdown</span><h3>Wheels up in ${dur(mins(EV[0].s)-nm)}</h3>
-      <p>LAS → OAK, departs ${fmtT(EV[0].s)}. First pour at Domaine Carneros, 4:00 PM.</p></section>`;
+      <p>LAS → OAK at ${fmtT(EV[0].s)}. First pour at Domaine Carneros, 4:00 PM. Hydrate like it’s your job.</p></section>`;
   }
   if(!cur&&!nxt){
     const ws=wines(); const top=ws.slice().sort((a,b)=>avgOf(b)-avgOf(a))[0];
-    return `<section class="now"><span class="label">Trip complete</span><h3>Home. ${ws.length} wines tasted.</h3>
+    return `<section class="now"><span class="label">Trip complete</span><h3>Home. ${ws.length} wines “researched.”</h3>
       <p>${top&&avgOf(top)?`Group favorite: ${esc(top.name)} (${avgOf(top).toFixed(1)} stars).`:"Avoid the credit-card app until Monday."}</p>
       <button class="btn small" data-go="rank" type="button">See the ranking</button></section>`;
   }
@@ -458,7 +463,7 @@ function nowCard(){
   if(cur){
     const left=mins(cur.e)-nm;
     h+=`<span class="label">Now · until ${fmtT(cur.e)}</span><h3>${esc(cur.t)}</h3><p>${esc(cur.sub||"")}</p>`;
-    if(cur.wine) h+=`<button class="btn small" data-addwine="${cur.id}" type="button">Log a wine here</button>`;
+    if(cur.wine) h+=`<button class="btn small" data-addwine="${cur.id}" type="button">Log a wine (for science)</button>`;
     if(nxt) h+=`<div class="next"><span>Next: <b>${esc(nxt.t)}</b></span><span class="mono">${fmtT(nxt.s)} · in ${dur(mins(nxt.s)-nm)}</span></div>`;
     else h+=`<div class="next"><span>${dur(left)} left</span></div>`;
   }else{
@@ -481,7 +486,7 @@ function evDetails(e){
 function renderPlan(){
   const n=nowPT();
   let h=nowCard();
-  h+=`<h2 class="sec">Still to finalize</h2><section class="card" id="todos">`;
+  h+=`<h2 class="sec">Still to finalize (adulting)</h2><section class="card" id="todos">`;
   const custom=Object.entries(S.main.todos||{}).filter(([id,t])=>t&&t.t&&!DEFAULT_TODOS.find(d=>d.id===id)).map(([id,t])=>({id,t:t.t,field:"Note"}));
   for(const d of [...DEFAULT_TODOS,...custom]){
     const t=todo(d.id);
@@ -490,7 +495,8 @@ function renderPlan(){
       <input class="field" id="tn-${d.id}" data-todonote="${d.id}" placeholder="${esc(d.field)}" value="${esc(t.note||"")}"></div>
       ${custom.find(c=>c.id===d.id)?`<button class="btn small ghost" data-deltodo="${d.id}" type="button" aria-label="Remove">✕</button>`:""}</div>`;
   }
-  h+=`<form class="row" id="addTodo" style="margin-top:8px"><input class="field" id="newTodo" placeholder="Add something we need to do" style="flex:1;min-width:0"><button class="btn small" type="submit">Add</button></form></section>`;
+  h+=`<form class="row" id="addTodo" style="margin-top:8px"><input class="field" id="newTodo" placeholder="Add a task nobody will volunteer for" style="flex:1;min-width:0"><button class="btn small" type="submit">Add</button></form></section>`;
+  h+=`<a class="card helpcard" href="help.html"><span><b>Someone just said “terroir.”</b><br><span class="hint">Open the field guide: what to say, what it means, and how to swirl without redecorating.</span></span><span class="btn small">Help</span></a>`;
   for(const d of PLAN){
     h+=`<section class="day card"><h3>${d.name}</h3><div class="dsub">${d.sub} · Nov ${d.day.slice(8)}</div>`;
     for(const e of EV.filter(x=>x.s.startsWith(d.day))){
@@ -507,7 +513,7 @@ function renderPlan(){
     <div class="kv"><span class="k">Hotel</span><span class="v">The Lodge at Sonoma Resort · Nov 27–29</span></div>
     <div class="kv"><span class="k">Address</span><span class="v">1325 Broadway, Sonoma, CA 95476</span><a class="btn small ghost" href="${mapsUrl("The Lodge at Sonoma, 1325 Broadway, Sonoma, CA")}" target="_blank" rel="noopener">Map</a></div>
     <div class="kv"><span class="k">Apex 24/7</span><span class="v mono">1-888-546-6120</span><a class="btn small ghost" href="tel:18885466120">Call</a></div>
-    <div class="hint">Times are Pacific. Tap any stop for confirmations, phone numbers and directions.</div></div></section>`;
+    <div class="hint">Times are Pacific. Tap any stop for confirmations, phone numbers and directions. Rule one: no fourth winery.</div></div></section>`;
   return h;
 }
 
@@ -524,8 +530,8 @@ function wineCard(w){
   let h=`<article class="card wine" id="w-${w.id}"><div class="whead">`;
   h+=ph?`<button class="thumb" data-view="${w.id}" type="button" aria-label="View label photo"><img class="thumb" src="${esc(ph)}" alt="Label of ${esc(w.name)}"></button>`
        :(w.photo?`<div class="thumb empty" aria-label="Photo loading">…</div>`:`<button class="thumb empty" data-addphoto="${w.id}" type="button" aria-label="Add label photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>`);
-  h+=`<div style="min-width:0"><h3 class="wname">${esc(w.name)}</h3><div class="wmeta">${esc([w.vintage,w.varietal].filter(Boolean).join(" · "))}</div><div class="wmeta">${esc(stopName(w.stop))}${buys?` · <b style="color:var(--leaf)">${buys} buying</b>`:""}</div></div>`;
-  h+=`<div class="avg"><b>${avg?avg.toFixed(1):"–"}</b><span>${cnt}/4 rated</span></div></div><div class="raters">`;
+  h+=`<div style="min-width:0"><h3 class="wname">${esc(w.name)}</h3><div class="wmeta">${esc([w.vintage,w.varietal].filter(Boolean).join(" · "))}</div><div class="wmeta">${esc(stopName(w.stop))}${buys?` · <b style="color:var(--leaf)">${buys} reaching for a wallet</b>`:""}</div></div>`;
+  h+=`<div class="avg"><b>${avg?avg.toFixed(1):"–"}</b><span>${cnt}/4 judges</span></div></div><div class="raters">`;
   for(const r of rs){
     h+=`<div class="rater${r.p===me?" me":""}"><span class="who">${r.p}</span>${starRow(w.id,r.p,r.s)}
       <button type="button" class="tog buy" aria-pressed="${!!r.b}" data-buy="${w.id}|${r.p}" aria-label="${r.p} wants to buy">${CART}</button>
@@ -539,13 +545,13 @@ function wineCard(w){
     for(const r of rs){
       const tg=r.t||{};
       h+=`<div class="pnote"><span class="who">${r.p}</span><div class="tags">${NOTE_TAGS.map(t=>`<button type="button" aria-pressed="${!!tg[t]}" data-tag="${w.id}|${r.p}|${t}">${t}</button>`).join("")}</div>
-        <input class="field" id="n-${w.id}-${r.p}" data-note="${w.id}|${r.p}" placeholder="${r.p}’s notes" value="${esc(r.n||"")}"></div>`;
+        <input class="field" id="n-${w.id}-${r.p}" data-note="${w.id}|${r.p}" placeholder="${r.p}: “notes of…”" value="${esc(r.n||"")}"></div>`;
     }
     h+=`</div>`;
   }else if(said.length){
     h+=`<div class="saidlist">${said.map(r=>`<div><b>${r.p}:</b> <span class="q">${esc([Object.keys(r.t||{}).join(", "),r.n].filter(Boolean).join(" — "))}</span></div>`).join("")}</div>`;
   }
-  h+=`<div class="wfoot"><button class="btn small" data-notes="${w.id}" type="button">${open?"Done with notes":"Tasting notes"}</button>
+  h+=`<div class="wfoot"><button class="btn small" data-notes="${w.id}" type="button">${open?"Done sounding fancy":"Say something fancy"}</button>
      <span class="spacer"></span><button class="btn small ghost" data-edit="${w.id}" type="button">Edit</button></div></article>`;
   return h;
 }
@@ -555,7 +561,7 @@ function renderWines(){
   let h=`<div class="filters" role="group" aria-label="Filter by stop"><button class="chipbtn" aria-pressed="${wineFilter==="all"}" data-filter="all" type="button">All ${all.length}</button>${stopsUsed.map(s=>`<button class="chipbtn" aria-pressed="${wineFilter===s.id}" data-filter="${s.id}" type="button">${esc(s.name)} ${all.filter(w=>w.stop===s.id).length}</button>`).join("")}</div>`;
   const list=wineFilter==="all"?all:all.filter(w=>w.stop===wineFilter);
   if(!all.length){
-    h+=`<section class="card empty"><h3>No wines yet</h3><p>Tap <b>Add wine</b> at each pour. Snap the label, then each of you taps 1–5 stars. The cart means “I’d buy a bottle” and the heart marks your favorite of that stop.</p><button class="btn primary" data-addwine="" type="button">Add the first wine</button></section>`;
+    h+=`<section class="card empty"><h3>No wines yet. Suspicious.</h3><p>Tap <b>Add wine</b> at each pour and snap the label. Each of you gives 1–5 stars. The cart means “I’d buy a bottle” (a feeling, not a contract). The heart is your favorite of that stop.</p><button class="btn primary" data-addwine="" type="button">Log the first wine</button></section>`;
     return h;
   }
   // newest first within the filter
@@ -568,24 +574,24 @@ function renderRank(){
   const all=wines(); const rated=all.filter(w=>countOf(w));
   const ranked=rated.slice().sort((a,b)=>avgOf(b)-avgOf(a)||countOf(b)-countOf(a));
   const buys=all.filter(w=>ratingsOf(w).some(r=>r.b));
-  let h=`<div class="bigstats"><div><b>${all.length}</b><span>wines</span></div><div><b>${buys.length}</b><span>to buy</span></div><div><b>${rated.length?(rated.reduce((a,w)=>a+avgOf(w),0)/rated.length).toFixed(1):"–"}</b><span>avg stars</span></div></div>`;
-  if(!rated.length){return h+`<section class="card empty"><h3>Nothing ranked yet</h3><p>Once wines get stars, the group ranking, the buy list and everyone’s top pick show up here.</p></section>`;}
-  h+=`<h2 class="sec">Group ranking</h2><section class="card">`;
+  let h=`<div class="bigstats"><div><b>${all.length}</b><span>wines “researched”</span></div><div><b>${buys.length}</b><span>bottles tempting us</span></div><div><b>${rated.length?(rated.reduce((a,w)=>a+avgOf(w),0)/rated.length).toFixed(1):"–"}</b><span>avg stars (generous)</span></div></div>`;
+  if(!rated.length){return h+`<section class="card empty"><h3>No verdicts yet</h3><p>The judges have not ruled. Once wines get stars, this is where the group ranking, the buy list and everyone’s top pick settle every argument.</p></section>`;}
+  h+=`<h2 class="sec">Official ranking (legally binding)</h2><section class="card">`;
   ranked.forEach((w,i)=>{h+=`<div class="rank"><span class="n">${i+1}</span><div style="min-width:0"><div class="nm">${esc(w.name)}${w.vintage?` <span class="muted">${esc(w.vintage)}</span>`:""}</div>
     <div class="sm">${esc(stopName(w.stop))} · ${ratingsOf(w).filter(r=>r.s).map(r=>`${r.p[0]} ${r.s}`).join(" · ")}</div></div><span class="sc">${avgOf(w).toFixed(1)}</span></div>`});
   h+=`</section>`;
   if(buys.length){
-    h+=`<h2 class="sec">Buy list</h2><section class="card">`;
+    h+=`<h2 class="sec">Buy list (pending credit-card review)</h2><section class="card">`;
     for(const w of buys){const who=ratingsOf(w).filter(r=>r.b).map(r=>r.p);h+=`<div class="rank"><span class="n" style="color:var(--leaf)">${who.length}</span><div style="min-width:0"><div class="nm">${esc(w.name)}${w.vintage?` <span class="muted">${esc(w.vintage)}</span>`:""}</div><div class="sm">${esc(stopName(w.stop))} · ${who.join(", ")}</div></div><span></span></div>`}
     h+=`</section>`;
   }
-  h+=`<h2 class="sec">Everyone’s top pick</h2><div class="pgrid">`;
+  h+=`<h2 class="sec">Everyone’s hill to die on</h2><div class="pgrid">`;
   for(const p of PEOPLE){
     const mine=all.map(w=>({w,r:(w.r||{})[p]||{}})).filter(x=>x.r.s).sort((a,b)=>b.r.s-a.r.s||(b.r.f?1:0)-(a.r.f?1:0));
     const t=mine[0];
-    h+=`<div class="card"><h4>${p}</h4>${t?`<div class="nm" style="font-weight:600;overflow-wrap:anywhere">${esc(t.w.name)}</div><div class="sm muted" style="font-size:15px">${"★".repeat(t.r.s)} · ${mine.length} rated</div>`:`<div class="muted" style="font-size:15px">No stars yet</div>`}</div>`;
+    h+=`<div class="card"><h4>${p}</h4>${t?`<div class="nm" style="font-weight:600;overflow-wrap:anywhere">${esc(t.w.name)}</div><div class="sm muted" style="font-size:15px">${"★".repeat(t.r.s)} · ${mine.length} rated</div>`:`<div class="muted" style="font-size:15px">Still “keeping an open mind”</div>`}</div>`;
   }
-  h+=`</div><h2 class="sec">By stop</h2><section class="card">`;
+  h+=`</div><h2 class="sec">Winery power rankings</h2><section class="card">`;
   for(const s of WINE_STOPS){
     const ws=rated.filter(w=>w.stop===s.id); if(!ws.length) continue;
     const a=ws.reduce((x,w)=>x+avgOf(w),0)/ws.length;
@@ -664,8 +670,8 @@ function closeSheet(){$("#layer").innerHTML=""}
 addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 
 function whoSheet(first){
-  openSheet(`<h3>${first?"Welcome. Who’s holding this phone?":"Who’s holding this phone?"}</h3>
-    <p class="hint">Your row is highlighted on every wine. You can still tap stars for anyone, so one phone can log for the whole table.</p>
+  openSheet(`<h3>${first?"Welcome. Who’s holding this phone (and the glass)?":"Who’s holding this phone?"}</h3>
+    <p class="hint">Your row gets highlighted on every wine. You can still tap stars for anyone, so one phone can log for the whole table. Honor system. We know where you live.</p>
     <div class="whoPick">${PEOPLE.map(p=>`<button type="button" aria-pressed="${p===me}" data-me="${p}">${p}</button>`).join("")}</div>`,
   s=>s.querySelectorAll("[data-me]").forEach(b=>b.onclick=()=>{me=b.dataset.me;LS.set("napa.me",me);closeSheet();render();}));
 }
@@ -717,10 +723,10 @@ function wineSheet(id,stop,photoFirst){
   const w=id?(S.main.wines||{})[id]:null;
   let photo=id?S.photos[id]||null:null, photoChanged=false, armedDelete=false;
   const st=w?w.stop:stop;
-  openSheet(`<h3>${w?"Edit wine":"Add a wine"}</h3>
+  openSheet(`<h3>${w?"Edit wine":"New wine, who dis"}</h3>
     <div class="photoPick"><img id="pv" alt="" ${photo?`src="${esc(photo)}"`:"hidden"}>
-      <label class="btn" style="flex-direction:row;color:var(--ink);font-size:15px">${photo?"Retake photo":"Snap the label"}<input type="file" id="ph" accept="image/*" capture="environment" hidden></label></div>
-    <label>Wine<input class="field" id="wn" placeholder="e.g. Le Rêve Blanc de Blancs" value="${esc(w?w.name:"")}" autocomplete="off"></label>
+      <label class="btn" style="flex-direction:row;color:var(--ink);font-size:15px">${photo?"Retake photo":"Snap the label (before it’s empty)"}<input type="file" id="ph" accept="image/*" capture="environment" hidden></label></div>
+    <label>Wine<input class="field" id="wn" placeholder="Whatever the label says, roughly" value="${esc(w?w.name:"")}" autocomplete="off"></label>
     <div class="grid2"><label>Varietal<input class="field" id="wv" list="vlist" placeholder="Pinot Noir" value="${esc(w?w.varietal||"":"")}"></label>
       <label>Vintage<input class="field" id="wy" inputmode="numeric" maxlength="4" placeholder="2021" value="${esc(w?w.vintage||"":"")}"></label></div>
     <datalist id="vlist">${VARIETALS.map(v=>`<option value="${esc(v)}">`).join("")}</datalist>
@@ -736,18 +742,18 @@ function wineSheet(id,stop,photoFirst){
     if(photoFirst) setTimeout(()=>ph.click(),50); else if(!w) setTimeout(()=>s.querySelector("#wn").focus(),250);
     s.querySelector("#cancelW").onclick=closeSheet;
     const del=s.querySelector("#delW");
-    if(del) del.onclick=()=>{if(!armedDelete){armedDelete=true;del.textContent="Tap again to delete";return}
-      write(`main/wines/${id}`,"delete");if(S.photos[id])write(`photos/${id}`,"delete");closeSheet();toast("Deleted")};
+    if(del) del.onclick=()=>{if(!armedDelete){armedDelete=true;del.textContent="Really? Tap again";return}
+      write(`main/wines/${id}`,"delete");if(S.photos[id])write(`photos/${id}`,"delete");closeSheet();toast("Deleted. We never speak of it.")};
     s.querySelector("#saveW").onclick=()=>{
       const name=s.querySelector("#wn").value.trim();
-      if(!name){s.querySelector("#wn").focus();toast("Give the wine a name");return}
+      if(!name){s.querySelector("#wn").focus();toast("Give the wine a name. “The red one” doesn’t count.");return}
       const data={name,varietal:s.querySelector("#wv").value.trim()||null,vintage:s.querySelector("#wy").value.trim()||null,stop:s.querySelector("#ws").value,photo:!!photo||null};
       const wid=id||uid();
       if(photoChanged&&photo) write(`photos/${wid}`,"put",photo);
       if(w) write(`main/wines/${wid}`,"patch",data);
       else{data.at=Date.now();data.by=me||null;if(my&&me)data.r={[me]:{s:my}};write(`main/wines/${wid}`,"put",data);}
       closeSheet();
-      if(!w){tab="wines";wineFilter="all";LS.set("napa.tab",tab);render();scrollTo(0,0);toast("Added. Now everyone rate it.")}
+      if(!w){tab="wines";wineFilter="all";LS.set("napa.tab",tab);render();scrollTo(0,0);toast("Logged. Judges, your scores.")}
     };
   });
 }
@@ -755,7 +761,7 @@ function wineSheet(id,stop,photoFirst){
 /* ================= Boot ================= */
 (function boot(){
   const m=location.hash.match(/db=([^&]+)/);
-  if(m){useDb(decodeURIComponent(m[1]),{silent:true});history.replaceState(null,"",location.pathname+location.search);toast("Connected to the group list")}
+  if(m){useDb(decodeURIComponent(m[1]),{silent:true});history.replaceState(null,"",location.pathname+location.search);toast("Connected. Big Grape is watching.")}
   else if(LS.get("napa.db",null)===null) useDb(DEFAULT_DB,{silent:true}); /* first open: join the group database, uploading anything logged on this phone */
   else if(S.db) connect();
   if(S.outbox.length) flush();
