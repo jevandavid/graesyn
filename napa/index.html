@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Napa &amp; Sonoma Weekend</title>
+<meta name="theme-color" content="#7B1E3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Napa 26">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one phone column. Sticky header, three tabs (Plan / Wines / Ranking) on a bottom bar, sheets slide up for forms. */
+:root{
+  --bg:#F4F2F3; --surface:#FFFFFF; --ink:#251C22; --muted:#6E6169; --line:#E3DCE0; --chip:#F0E9ED;
+  --claret:#7B1E3A; --claret-ink:#FFFFFF; --claret-soft:#F6E4EA; --leaf:#4F6B45; --leaf-soft:#E5EDE1; --gold:#B7862C; --warn:#A5541A;
+  --f-display:"Bricolage Grotesque",ui-rounded,system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:14px; --tabh:64px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17121A; --surface:#221A23; --ink:#F1E9EE; --muted:#A8989F; --line:#3A2E38; --chip:#2E2430;
+  --claret:#D65E80; --claret-ink:#1A0F14; --claret-soft:#3A2030; --leaf:#9BBB8C; --leaf-soft:#25301F; --gold:#E2B451; --warn:#E0955C;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17121A; --surface:#221A23; --ink:#F1E9EE; --muted:#A8989F; --line:#3A2E38; --chip:#2E2430;
+  --claret:#D65E80; --claret-ink:#1A0F14; --claret-soft:#3A2030; --leaf:#9BBB8C; --leaf-soft:#25301F; --gold:#E2B451; --warn:#E0955C;
+  color-scheme:dark}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--f-body);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:var(--ink)}
+a{color:var(--claret)}
+:focus-visible{outline:2px solid var(--claret);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:10px;padding-block:10px}
+.brand{flex:1;min-width:0}
+.brand h1{font:800 20px/1.1 var(--f-display);margin:0;letter-spacing:-.01em}
+.brand small{display:block;color:var(--muted);font-size:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 10px;font-size:13px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.dot.live{background:var(--leaf)} .dot.off{background:var(--warn)}
+
+main{padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom,0px) + 24px)}
+main .wrap{display:flex;flex-direction:column;gap:18px;padding-block:16px}
+
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(3,1fr);height:var(--tabh)}
+nav.tabs button{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:12px;font-weight:600}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button[aria-selected="true"]{color:var(--claret)}
+
+h2.sec{font:700 13px/1 var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:6px 0 -6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.mono{font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:600}
+.btn.primary{background:var(--claret);border-color:var(--claret);color:var(--claret-ink)}
+.btn.small{padding:5px 10px;font-size:13px;border-radius:8px}
+.btn.ghost{background:none}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* Now / next */
+.now{background:var(--claret);color:var(--claret-ink);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.now .label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.now h3{font:800 26px/1.05 var(--f-display);margin:0;text-wrap:balance}
+.now p{margin:0;opacity:.92}
+.now .next{border-top:1px solid color-mix(in srgb,var(--claret-ink) 25%,transparent);padding-top:10px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.now .next b{font-weight:600}
+.now .btn{background:transparent;color:inherit;border-color:color-mix(in srgb,var(--claret-ink) 40%,transparent);align-self:flex-start}
+
+/* Timeline */
+.day{display:flex;flex-direction:column;gap:0}
+.day h3{font:800 22px/1.1 var(--f-display);margin:0 0 2px}
+.day .dsub{color:var(--muted);font-size:13px;margin-bottom:8px}
+.ev{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.dsub + .ev{border-top:0}
+.ev .t{font-family:var(--f-mono);font-size:13px;color:var(--muted);padding-top:2px;font-variant-numeric:tabular-nums}
+.ev .b{min-width:0}
+.ev .title{font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ev .title button{all:unset;cursor:pointer;font-weight:600}
+.ev .sub{color:var(--muted);font-size:13px}
+.ev.past{opacity:.5}
+.ev.current .t{color:var(--claret);font-weight:700}
+.ev.current .title::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--claret)}
+.tag{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:2px 6px;background:var(--chip);color:var(--muted)}
+.tag.ok{background:var(--leaf-soft);color:var(--leaf)}
+.tag.todo{background:var(--claret-soft);color:var(--claret)}
+.tag.wine{background:var(--claret-soft);color:var(--claret)}
+.details{margin-top:8px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.details ul{margin:0;padding-left:18px}
+.kv{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kv .k{color:var(--muted);font-size:12px;min-width:84px}
+.kv .v{user-select:all}
+
+/* Todos */
+.todo{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.todo:first-child{border-top:0}
+.todo input[type=checkbox]{width:22px;height:22px;accent-color:var(--claret);margin:1px 0 0}
+.todo .tb{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.todo.done .tt{text-decoration:line-through;color:var(--muted)}
+.field{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 11px}
+textarea.field{min-height:64px;resize:vertical}
+.hint{font-size:12.5px;color:var(--muted)}
+
+/* Wines */
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chipbtn{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.chipbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wine{display:flex;flex-direction:column;gap:10px}
+.whead{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}
+.thumb{width:56px;height:72px;border-radius:10px;background:var(--chip);object-fit:cover;display:block;border:0;padding:0}
+.thumb.empty{display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.wname{font:700 18px/1.15 var(--f-display);margin:0;text-wrap:balance;overflow-wrap:anywhere}
+.wmeta{color:var(--muted);font-size:13px}
+.avg{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.avg b{font:800 22px/1 var(--f-display);color:var(--gold)}
+.avg span{font-size:11px;color:var(--muted)}
+.raters{display:flex;flex-direction:column;gap:2px}
+.rater{display:grid;grid-template-columns:64px 1fr auto auto;gap:6px;align-items:center;min-height:40px}
+.rater .who{font-weight:600;font-size:14px}
+.rater.me .who{color:var(--claret)}
+.stars{display:flex}
+.stars button{background:none;border:0;padding:4px 2px;line-height:0}
+.stars svg{width:24px;height:24px}
+.stars .on path{fill:var(--gold);stroke:var(--gold)}
+.stars .offs path{fill:none;stroke:var(--line);stroke-width:1.6}
+.tog{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 8px;font-size:12px;font-weight:700;color:var(--muted);display:inline-flex;gap:4px;align-items:center}
+.tog[aria-pressed="true"].buy{background:var(--leaf-soft);color:var(--leaf);border-color:var(--leaf)}
+.tog[aria-pressed="true"].fav{background:var(--claret-soft);color:var(--claret);border-color:var(--claret)}
+.tog svg{width:14px;height:14px}
+.wfoot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+.wfoot .spacer{flex:1}
+.notes{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding-top:10px}
+.pnote{display:flex;flex-direction:column;gap:6px}
+.pnote .who{font-weight:600;font-size:13px}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tags button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:3px 9px;font-size:12px}
+.tags button[aria-pressed="true"]{background:var(--claret);color:var(--claret-ink);border-color:var(--claret)}
+.saidlist{display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+.saidlist .q{color:var(--muted)}
+.empty{text-align:center;padding:28px 16px;color:var(--muted);display:flex;flex-direction:column;gap:10px;align-items:center}
+.empty h3{font:700 19px/1.2 var(--f-display);color:var(--ink);margin:0}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(var(--tabh) + env(safe-area-inset-bottom,0px) + 14px);z-index:19;background:var(--claret);color:var(--claret-ink);border:0;border-radius:99px;padding:14px 20px;font-weight:700;box-shadow:0 6px 20px rgba(60,10,30,.25);display:flex;gap:6px;align-items:center}
+.fab svg{width:18px;height:18px}
+
+/* Ranking */
+.rank{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.rank:first-child{border-top:0}
+.rank .n{font:800 18px/1 var(--f-display);color:var(--muted);text-align:center}
+.rank .nm{font-weight:600;overflow-wrap:anywhere}
+.rank .sm{font-size:12.5px;color:var(--muted)}
+.rank .sc{font:800 18px/1 var(--f-display);color:var(--gold);font-variant-numeric:tabular-nums}
+.bigstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bigstats div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.bigstats b{display:block;font:800 26px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.bigstats span{font-size:12px;color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pgrid .card{padding:12px}
+.pgrid h4{margin:0 0 4px;font:700 15px/1.2 var(--f-display)}
+
+/* Sheet */
+.scrim{position:fixed;inset:0;background:rgba(20,8,14,.45);z-index:40}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--surface);border-radius:20px 20px 0 0;max-height:92vh;overflow:auto;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px)}
+.sheet .wrap{display:flex;flex-direction:column;gap:12px;padding-block:16px}
+.sheet h3{font:800 22px/1.1 var(--f-display);margin:0}
+.sheet label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.photoPick{display:flex;gap:12px;align-items:center}
+.photoPick img{width:72px;height:92px;object-fit:cover;border-radius:10px}
+.whoPick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.whoPick button{padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:700 18px var(--f-display)}
+.whoPick button[aria-pressed="true"]{background:var(--claret);color:var(--claret-ink);border-color:var(--claret)}
+ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh) + env(safe-area-inset-bottom,0px) + 80px);z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;max-width:calc(100vw - 32px)}
+.viewer{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:16px}
+.viewer img{max-height:100%;max-width:100%;border-radius:8px}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><h1>Napa &amp; Sonoma</h1><small id="subtitle">Nov 27–29 · four of us · one SUV</small></div>
+  <button class="pill" id="syncPill" type="button"><span class="dot" id="syncDot"></span><span id="syncTxt">Local</span></button>
+  <button class="pill" id="mePill" type="button">Who?</button>
+</div></header>
+
+<main><div class="wrap" id="view"></div></main>
+
+<button class="fab" id="fab" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add wine</button>
+
+<nav class="tabs"><div class="wrap" role="tablist">
+  <button role="tab" data-tab="plan" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Plan</button>
+  <button role="tab" data-tab="wines" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-.6 6.2A4.4 4.4 0 0 1 12 13.2a4.4 4.4 0 0 1-4.4-4L7 3zM12 13.2V20M8 21h8M7.4 7.5h9.2"/></svg>Wines</button>
+  <button role="tab" data-tab="rank" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Ranking</button>
+</div></nav>
+
+<div id="layer"></div>
+
+<script>
+"use strict";
+/* ================= Trip data ================= */
+const PEOPLE=["Jevan","Shawna","Meg","Josh"];
+const TZ="America/Los_Angeles";
+const PLAN=[
+ {day:"2026-11-27",name:"Friday",sub:"Las Vegas → Oakland → Sonoma"},
+ {day:"2026-11-28",name:"Saturday",sub:"The Napa day · private driver"},
+ {day:"2026-11-29",name:"Sunday",sub:"The civilized exit"}
+];
+const EV=[
+ {id:"fly1",s:"2026-11-27T12:20",e:"2026-11-27T13:55",t:"Fly LAS → OAK",sub:"Departs 12:20 PM · lands 1:55 PM",st:"ok",
+  notes:["After landing: pick up the rental and head straight to Carneros.","Plan on about an hour to Domaine Carneros; more with holiday traffic."]},
+ {id:"drive1",s:"2026-11-27T13:55",e:"2026-11-27T16:00",t:"Rental car → wine country",sub:"Straight to the winery, hotel after",st:"ok",
+  notes:["Target: leave OAK rental lot by about 2:45 PM to be at the winery for 4:00."]},
+ {id:"dc",s:"2026-11-27T16:00",e:"2026-11-27T17:30",t:"Domaine Carneros",sub:"Daily Tasting · 4 guests",st:"ok",wine:true,
+  conf:"TOCK-R-93HDIS86",addr:"1240 Duhig Rd, Napa, CA 94559",url:"https://www.domainecarneros.com/",
+  notes:["Château, vineyard views, sparkling and Pinot Noir.","We came for the Pinot Noir as much as the bubbles.","Ask about food pairings and tasting add-ons."]},
+ {id:"lodge1",s:"2026-11-27T17:45",e:"2026-11-27T18:30",t:"Check in · The Lodge",sub:"Unpack, freshen up",st:"ok",
+  addr:"1325 Broadway, Sonoma, CA 95476",url:"https://www.thelodgeatsonoma.com/",notes:["Home base for both nights."]},
+ {id:"plaza",s:"2026-11-27T18:30",e:"2026-11-27T19:40",t:"Sonoma Plaza",sub:"Walk, holiday lights, a cocktail. No agenda.",st:"loose",
+  notes:["Leave the Plaza by 7:35 for El Dorado Kitchen (it’s on the Plaza, 1st St W)."]},
+ {id:"edk",s:"2026-11-27T19:45",e:"2026-11-27T21:30",t:"El Dorado Kitchen",sub:"Dinner · table for 4 · à la carte",st:"ok",wine:true,
+  conf:"2110482506",phone:"707-996-3030",addr:"405 1st St W, Sonoma, CA 95476",url:"https://eldoradosonoma.com/el-dorado-kitchen/",
+  notes:["Great atmosphere, strong wine list. Everyone orders what they want."]},
+
+ {id:"apex",s:"2026-11-28T08:45",e:"2026-11-28T10:15",t:"Apex pickup at The Lodge",sub:"Premium SUV · 8:45 AM",st:"ok",
+  conf:"93765",phone:"1-888-546-6120",url:"https://www.apexlimoservice.com/",
+  notes:["Booked 8:45 AM – 6:45 PM. Return to The Lodge by 6:45 PM.","Overtime is $125/hour after 6:45 PM, billed in 30-minute blocks.","Total $1,250. 24/7 line above."]},
+ {id:"fn",s:"2026-11-28T10:15",e:"2026-11-28T11:45",t:"Far Niente",sub:"Great Hall Heritage tour & tasting · ~90 min",st:"ok",wine:true,
+  conf:"TOCK-R-TTI0IERW",phone:"707-944-2861",addr:"1350 Acacia Dr, Oakville, CA 94562",url:"https://farniente.com/visit-far-niente",
+  notes:["Winery and cave tour, then a seated tasting.","Chardonnay and Cabernet Sauvignon."]},
+ {id:"ads",s:"2026-11-28T12:15",e:"2026-11-28T13:30",t:"Auberge du Soleil · The Bar",sub:"Lunch · 4 guests · wrap by 1:30",st:"ok",wine:true,
+  conf:"TOCK-R-4ZYTPDS4",phone:"707-963-1211",addr:"180 Rutherford Hill Rd, Rutherford, CA 94573",url:"https://auberge.com/auberge-du-soleil/dine/the-bar/",
+  notes:["Requested a front-railing terrace table with the valley view. Indoor window table if the weather is bad. OK to wait briefly for the terrace.","Keep it to about 75 minutes. Target finish 1:30 PM.","Late cancel / no-show is $25 per person."]},
+ {id:"drift",s:"2026-11-28T13:30",e:"2026-11-28T15:15",t:"Easy Napa afternoon",sub:"Scenic drive toward Quintessa",st:"loose",
+  notes:["Photo stop if we want one.","No extra winery. We’re protecting the finale.","Be at the Quintessa gate by about 3:05 PM."]},
+ {id:"q",s:"2026-11-28T15:15",e:"2026-11-28T16:45",t:"Quintessa",sub:"Private Quintessential Experience · the finale",st:"ok",wine:true,
+  phone:"707-286-2730",addr:"1601 Silverado Trail S, St. Helena, CA 94574",url:"https://www.quintessa.com/",
+  notes:["At the driveway press the directory button on the left; the concierge opens the gate.","Past the stop sign, straight on to the Visitor Center. Guest parking on the left.","Comfortable shoes: some paths are unpaved.","Running more than 15 minutes late? Call the number above.","Pavilion tasting, current vintages, library wines, barrel samples."]},
+ {id:"done",s:"2026-11-28T16:45",e:"2026-11-28T18:00",t:"Napa complete. Head back.",sub:"No fourth winery. No mystery stop.",st:"loose",
+  notes:["Apex is ours until 6:45 PM, so there is cushion for traffic."]},
+ {id:"lodge2",s:"2026-11-28T18:00",e:"2026-11-28T19:30",t:"Back at The Lodge",sub:"Relax, change, the “20-minute nap”",st:"loose"},
+ {id:"dinner2",s:"2026-11-28T19:30",e:"2026-11-28T22:00",t:"Saturday dinner",sub:"Sonoma Plaza area · à la carte",st:"todo",wine:true,todo:"dinner",
+  notes:["Wanted: memorable atmosphere, excellent food, good cocktails and wine, relaxed after a full day."]},
+
+ {id:"slow",s:"2026-11-29T08:00",e:"2026-11-29T12:30",t:"Sleep in · breakfast · coffee",sub:"Enjoy the resort",st:"loose",
+  notes:["Discuss which wine purchase seemed like an excellent decision 24 hours ago."]},
+ {id:"leave",s:"2026-11-29T12:30",e:"2026-11-29T16:30",t:"Leave Sonoma → OAK",sub:"Drive, return rental car",st:"ok",
+  notes:["Leave between 12:30 and 1:00 PM. Plenty of time, no Amazing Race."]},
+ {id:"fly2",s:"2026-11-29T16:30",e:"2026-11-29T18:05",t:"Fly OAK → LAS",sub:"Departs 4:30 PM · lands 6:05 PM",st:"ok",
+  notes:["Possibly carrying several bottles of wine."]}
+];
+const WINE_STOPS=[...EV.filter(e=>e.wine).map(e=>({id:e.id,name:e.t.replace(" · The Bar","")})),{id:"other",name:"Somewhere else"}];
+const DEFAULT_TODOS=[
+ {id:"dinner",t:"Pick Saturday dinner",hint:"Ideas near the Plaza to check: the girl & the fig, Café La Haye, Oso Sonoma, Layla at MacArthur Place. Check they’re open and book a table for 4 around 7:30.",field:"Where we’re going"},
+ {id:"dcpair",t:"Domaine Carneros food pairing / add-ons",hint:"Decide at check-in or ask the host.",field:"What we chose"}
+];
+const VARIETALS=["Sparkling","Brut Rosé","Blanc de Blancs","Chardonnay","Sauvignon Blanc","Pinot Noir","Cabernet Sauvignon","Red Blend","Merlot","Cabernet Franc","Zinfandel","Rosé","Dessert"];
+const NOTE_TAGS=["cherry","plum","blackberry","cassis","citrus","apple","pear","brioche","butter","oak","vanilla","earth","minerality","spice","tobacco","chocolate","floral","silky","big tannins","crisp","long finish"];
+
+/* ================= Helpers ================= */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+          set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const clone=o=>JSON.parse(JSON.stringify(o??null));
+function nowPT(){
+  const q=new URLSearchParams(location.search).get("now"); if(q) return q.slice(0,16);
+  const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+}
+const mins=s=>Date.parse(s+":00Z")/60000;
+function fmtT(s){let[h,m]=s.slice(11,16).split(":").map(Number);const ap=h>=12?"PM":"AM";h=h%12||12;return `${h}:${String(m).padStart(2,"0")} ${ap}`}
+function fmtShort(s){let[h,m]=s.slice(11,16).split(":").map(Number);h=h%12||12;return m?`${h}:${String(m).padStart(2,"0")}`:`${h}:00`}
+function dur(m){m=Math.round(m);if(m<60)return `${m} min`;const h=Math.floor(m/60),r=m%60;if(h>=48)return `${Math.round(h/24)} days`;return r?`${h} h ${r} min`:`${h} h`}
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast("Copied")}catch(e){toast("Press and hold to copy")}}
+const mapsUrl=a=>"https://maps.apple.com/?q="+encodeURIComponent(a);
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke-linejoin="round"/></svg>';
+const CART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2.2 11h10.6L20.5 8H7"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>';
+const HEART='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
+
+/* ================= Store: local tree + optional Firebase Realtime Database sync =================
+   Tree shape (under trips/napa-2026):
+   main/wines/<id> = {name, varietal, vintage, stop, by, at, photo:bool, r:{<person>:{s,b,f,n,t:{tag:true}}}}
+   main/todos/<id> = {done, note, t?}
+   photos/<id>     = "data:image/jpeg;base64,..."                                                  */
+const ROOT="trips/napa-2026";
+const S={main:LS.get("napa.main",{}),photos:LS.get("napa.photos",{}),db:LS.get("napa.db",""),status:"local",outbox:LS.get("napa.outbox",[])};
+let me=LS.get("napa.me","");
+const listeners=new Set();
+let renderQueued=false;
+function changed(){LS.set("napa.main",S.main);if(!renderQueued){renderQueued=true;requestAnimationFrame(()=>{renderQueued=false;listeners.forEach(f=>f())})}}
+function savePhotosCache(){if(!LS.set("napa.photos",S.photos)){/* quota: keep in memory only */}}
+
+function getAt(obj,parts){let o=obj;for(const p of parts){if(o==null||typeof o!=="object")return undefined;o=o[p]}return o}
+function setAt(obj,parts,val){
+  if(!parts.length) return val;
+  let o=obj;for(let i=0;i<parts.length-1;i++){if(o[parts[i]]==null||typeof o[parts[i]]!=="object")o[parts[i]]={};o=o[parts[i]]}
+  const k=parts[parts.length-1]; if(val===null||val===undefined) delete o[k]; else o[k]=val; return obj;
+}
+const split=p=>p.split("/").filter(Boolean);
+/* apply a write locally: method put (replace) or patch (merge keys, keys may be multi-segment paths) */
+function applyLocal(tree,path,method,data){
+  const parts=split(path);
+  if(method==="put"){ if(!parts.length) return data??{}; setAt(tree,parts,clone(data)); return tree; }
+  if(method==="patch"){ for(const [k,v] of Object.entries(data||{})) tree=applyLocal(tree,[...parts,...split(k)].join("/"),"put",v); return tree; }
+  if(method==="delete"){ setAt(tree,parts,null); return tree; }
+  return tree;
+}
+/* public write API: path relative to ROOT, first segment "main" or "photos" */
+function write(path,method,data){
+  const [area,...rest]=split(path);
+  if(area==="main"){S.main=applyLocal(S.main,rest.join("/"),method,data)||{};changed();}
+  else if(area==="photos"){S.photos=applyLocal(S.photos,rest.join("/"),method,data)||{};savePhotosCache();changed();}
+  if(S.db){S.outbox.push({path,method,data});LS.set("napa.outbox",S.outbox);flush();}
+}
+let flushing=false;
+async function flush(){
+  if(flushing||!S.db||!S.outbox.length) return; flushing=true;
+  try{
+    while(S.outbox.length){
+      const w=S.outbox[0];
+      const url=`${S.db}/${ROOT}/${w.path}.json`;
+      const res=await fetch(url,{method:w.method==="put"?"PUT":w.method==="patch"?"PATCH":"DELETE",body:w.method==="delete"?undefined:JSON.stringify(w.data)});
+      if(!res.ok){ if(res.status===401||res.status===403){setStatus("denied");} throw new Error("HTTP "+res.status); }
+      S.outbox.shift(); LS.set("napa.outbox",S.outbox);
+    }
+  }catch(e){ setTimeout(flush,8000); }
+  finally{ flushing=false; }
+}
+let sources=[];
+function setStatus(s){S.status=s;paintSync();}
+function connect(){
+  sources.forEach(x=>x.close()); sources=[];
+  if(!S.db){setStatus("local");return;}
+  setStatus("connecting");
+  let opened=0;
+  for(const area of ["main","photos"]){
+    let es;
+    try{ es=new EventSource(`${S.db}/${ROOT}/${area}.json`); }catch(e){setStatus("off");return;}
+    sources.push(es);
+    const onEv=(method)=>ev=>{
+      let msg;try{msg=JSON.parse(ev.data)}catch(e){return}
+      if(!msg) return;
+      if(area==="main"){ S.main=applyLocal(S.main,msg.path,method,msg.data)||{}; reapplyOutbox("main"); changed(); }
+      else { S.photos=applyLocal(S.photos,msg.path,method,msg.data)||{}; savePhotosCache(); changed(); }
+      if(S.status!=="live"&&S.status!=="denied") setStatus("live");
+    };
+    es.addEventListener("put",onEv("put"));
+    es.addEventListener("patch",onEv("patch"));
+    es.addEventListener("open",()=>{opened++; if(S.status!=="denied")setStatus("live"); flush();});
+    es.addEventListener("cancel",()=>setStatus("denied"));
+    es.addEventListener("auth_revoked",()=>setStatus("denied"));
+    es.onerror=()=>{ if(es.readyState===2){ setStatus("off"); setTimeout(connect,10000);} else if(S.status==="live") setStatus("off"); };
+  }
+}
+/* writes still in the outbox are re-applied over a fresh server snapshot so they don't flicker away */
+function reapplyOutbox(area){for(const w of S.outbox){const [a,...rest]=split(w.path);if(a===area)S.main=applyLocal(S.main,rest.join("/"),w.method,w.data)||{}}}
+addEventListener("online",()=>{flush(); if(S.status!=="live") connect();});
+
+function normalizeDb(u){
+  u=(u||"").trim().replace(/\/+$/,"").replace(/\.json$/,"");
+  if(!u) return "";
+  if(!/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/i.test(u)&&!/^http:\/\/localhost:\d+$/.test(u)) return null;
+  return u;
+}
+async function useDb(u,{silent}={}){
+  const n=normalizeDb(u);
+  if(n===null){toast("That doesn’t look like a Firebase database address");return false}
+  const before=S.db; S.db=n; LS.set("napa.db",n);
+  if(n&&n!==before){
+    // push anything recorded on this phone before sync was on
+    const local=S.main.wines||{}; const lt=S.main.todos||{};
+    if(Object.keys(local).length) S.outbox.push({path:"main/wines",method:"patch",data:local});
+    if(Object.keys(lt).length) S.outbox.push({path:"main/todos",method:"patch",data:lt});
+    for(const [id,ph] of Object.entries(S.photos)) S.outbox.push({path:"photos/"+id,method:"put",data:ph});
+    LS.set("napa.outbox",S.outbox);
+  }
+  connect(); flush();
+  if(!silent) toast(n?"Sync on":"Sync off. Saving on this phone only.");
+  return true;
+}
+function shareLink(){return location.origin+location.pathname+(S.db?"#db="+encodeURIComponent(S.db):"")}
+
+/* ================= Data accessors ================= */
+const wines=()=>Object.entries(S.main.wines||{}).map(([id,w])=>({id,...w})).sort((a,b)=>(a.at||0)-(b.at||0));
+const todo=id=>(S.main.todos||{})[id]||{};
+function ratingsOf(w){return PEOPLE.map(p=>({p,...((w.r||{})[p]||{})}))}
+function avgOf(w){const s=ratingsOf(w).map(r=>r.s).filter(Boolean);return s.length?s.reduce((a,b)=>a+b,0)/s.length:0}
+function countOf(w){return ratingsOf(w).filter(r=>r.s).length}
+const stopName=id=>(WINE_STOPS.find(s=>s.id===id)||{name:"Somewhere else"}).name;
+function currentWineStop(){
+  const n=nowPT(); const ws=EV.filter(e=>e.wine);
+  const live=ws.find(e=>n>=e.s.slice(0,16)&&mins(n)<=mins(e.e)+60); if(live) return live.id;
+  const last=wines().slice(-1)[0]; return last?last.stop:ws[0].id;
+}
+
+/* ================= UI state ================= */
+let tab=LS.get("napa.tab","plan");
+let openEv=new Set(), openNotes=new Set(), wineFilter="all";
+
+function paintSync(){
+  const d=$("#syncDot"),t=$("#syncTxt");
+  d.className="dot"+(S.status==="live"?" live":S.status==="off"||S.status==="denied"?" off":"");
+  t.textContent={local:"This phone",connecting:"Connecting",live:S.outbox.length?"Saving…":"Live",off:"Offline",denied:"No access"}[S.status]||"";
+}
+function paintMe(){$("#mePill").textContent=me?me:"Who are you?"}
+
+/* ================= Plan tab ================= */
+function nowCard(){
+  const n=nowPT(), nm=mins(n);
+  const cur=EV.find(e=>n>=e.s&&n<e.e);
+  const nxt=EV.find(e=>e.s>n);
+  if(n<EV[0].s){
+    return `<section class="now"><span class="label">Countdown</span><h3>Wheels up in ${dur(mins(EV[0].s)-nm)}</h3>
+      <p>LAS → OAK, departs ${fmtT(EV[0].s)}. First pour at Domaine Carneros, 4:00 PM.</p></section>`;
+  }
+  if(!cur&&!nxt){
+    const ws=wines(); const top=ws.slice().sort((a,b)=>avgOf(b)-avgOf(a))[0];
+    return `<section class="now"><span class="label">Trip complete</span><h3>Home. ${ws.length} wines tasted.</h3>
+      <p>${top&&avgOf(top)?`Group favorite: ${esc(top.name)} (${avgOf(top).toFixed(1)} stars).`:"Avoid the credit-card app until Monday."}</p>
+      <button class="btn small" data-go="rank" type="button">See the ranking</button></section>`;
+  }
+  let h=`<section class="now">`;
+  if(cur){
+    const left=mins(cur.e)-nm;
+    h+=`<span class="label">Now · until ${fmtT(cur.e)}</span><h3>${esc(cur.t)}</h3><p>${esc(cur.sub||"")}</p>`;
+    if(cur.wine) h+=`<button class="btn small" data-addwine="${cur.id}" type="button">Log a wine here</button>`;
+    if(nxt) h+=`<div class="next"><span>Next: <b>${esc(nxt.t)}</b></span><span class="mono">${fmtT(nxt.s)} · in ${dur(mins(nxt.s)-nm)}</span></div>`;
+    else h+=`<div class="next"><span>${dur(left)} left</span></div>`;
+  }else{
+    h+=`<span class="label">Up next · ${fmtT(nxt.s)}</span><h3>${esc(nxt.t)}</h3><p>${esc(nxt.sub||"")}</p>
+        <div class="next"><span>Starts in</span><span class="mono">${dur(mins(nxt.s)-nm)}</span></div>`;
+  }
+  return h+`</section>`;
+}
+function evDetails(e){
+  let h=`<div class="details">`;
+  if(e.conf) h+=`<div class="kv"><span class="k">Confirmation</span><span class="v mono">${esc(e.conf)}</span><button class="btn small ghost" data-copy="${esc(e.conf)}" type="button">Copy</button></div>`;
+  if(e.phone) h+=`<div class="kv"><span class="k">Phone</span><span class="v mono">${esc(e.phone)}</span><a class="btn small ghost" href="tel:${esc(e.phone.replace(/[^0-9+]/g,""))}">Call</a></div>`;
+  if(e.addr) h+=`<div class="kv"><span class="k">Address</span><span class="v">${esc(e.addr)}</span><a class="btn small ghost" href="${mapsUrl(e.addr)}" target="_blank" rel="noopener">Map</a></div>`;
+  if(e.notes&&e.notes.length) h+=`<ul>${e.notes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  if(e.todo){const t=todo(e.todo); h+=t.note?`<div><span class="tag ok">Picked</span> ${esc(t.note)}</div>`:`<div class="hint">Not picked yet. See “Still to finalize” below.</div>`;}
+  const n=wines().filter(w=>w.stop===e.id).length;
+  if(e.url||e.wine) h+=`<div class="row">${e.url?`<a class="btn small" href="${esc(e.url)}" target="_blank" rel="noopener">Website</a>`:""}${e.wine?`<button class="btn small" data-addwine="${e.id}" type="button">Log a wine</button>${n?`<button class="btn small ghost" data-filter="${e.id}" type="button">${n} logged</button>`:""}`:""}</div>`;
+  return h+`</div>`;
+}
+function renderPlan(){
+  const n=nowPT();
+  let h=nowCard();
+  h+=`<h2 class="sec">Still to finalize</h2><section class="card" id="todos">`;
+  const custom=Object.entries(S.main.todos||{}).filter(([id,t])=>t&&t.t&&!DEFAULT_TODOS.find(d=>d.id===id)).map(([id,t])=>({id,t:t.t,field:"Note"}));
+  for(const d of [...DEFAULT_TODOS,...custom]){
+    const t=todo(d.id);
+    h+=`<div class="todo${t.done?" done":""}"><input type="checkbox" id="td-${d.id}" data-todo="${d.id}" ${t.done?"checked":""} aria-label="${esc(d.t)}">
+      <div class="tb"><label class="tt" for="td-${d.id}">${esc(d.t)}</label>${d.hint&&!t.done?`<span class="hint">${esc(d.hint)}</span>`:""}
+      <input class="field" id="tn-${d.id}" data-todonote="${d.id}" placeholder="${esc(d.field)}" value="${esc(t.note||"")}"></div>
+      ${custom.find(c=>c.id===d.id)?`<button class="btn small ghost" data-deltodo="${d.id}" type="button" aria-label="Remove">✕</button>`:""}</div>`;
+  }
+  h+=`<form class="row" id="addTodo" style="margin-top:8px"><input class="field" id="newTodo" placeholder="Add something we need to do" style="flex:1;min-width:0"><button class="btn small" type="submit">Add</button></form></section>`;
+  for(const d of PLAN){
+    h+=`<section class="day card"><h3>${d.name}</h3><div class="dsub">${d.sub} · Nov ${d.day.slice(8)}</div>`;
+    for(const e of EV.filter(x=>x.s.startsWith(d.day))){
+      const past=n>=e.e, cur=n>=e.s&&n<e.e, open=openEv.has(e.id)||cur;
+      const st=e.st==="ok"?`<span class="tag ok">Booked</span>`:e.st==="todo"?(todo(e.todo).note?`<span class="tag ok">Picked</span>`:`<span class="tag todo">To pick</span>`):"";
+      const cnt=e.wine?wines().filter(w=>w.stop===e.id).length:0;
+      h+=`<div class="ev${past?" past":""}${cur?" current":""}"><div class="t">${fmtShort(e.s)}</div><div class="b">
+        <div class="title"><button data-ev="${e.id}" aria-expanded="${open}" type="button">${esc(e.t)}</button>${st}${cnt?`<span class="tag wine">${cnt} wine${cnt>1?"s":""}</span>`:""}</div>
+        <div class="sub">${esc(e.sub||"")}</div>${open?evDetails(e):""}</div></div>`;
+    }
+    h+=`</section>`;
+  }
+  h+=`<h2 class="sec">Home base</h2><section class="card"><div class="details" style="margin:0">
+    <div class="kv"><span class="k">Hotel</span><span class="v">The Lodge at Sonoma Resort · Nov 27–29</span></div>
+    <div class="kv"><span class="k">Address</span><span class="v">1325 Broadway, Sonoma, CA 95476</span><a class="btn small ghost" href="${mapsUrl("The Lodge at Sonoma, 1325 Broadway, Sonoma, CA")}" target="_blank" rel="noopener">Map</a></div>
+    <div class="kv"><span class="k">Apex 24/7</span><span class="v mono">1-888-546-6120</span><a class="btn small ghost" href="tel:18885466120">Call</a></div>
+    <div class="hint">Times are Pacific. Tap any stop for confirmations, phone numbers and directions.</div></div></section>`;
+  return h;
+}
+
+/* ================= Wines tab ================= */
+function starRow(wid,p,val){
+  let h=`<div class="stars" role="group" aria-label="${p} stars">`;
+  for(let i=1;i<=5;i++) h+=`<button type="button" class="${i<=(val||0)?"on":"offs"}" data-star="${wid}|${p}|${i}" aria-label="${i} star${i>1?"s":""}">${STAR}</button>`;
+  return h+`</div>`;
+}
+function wineCard(w){
+  const avg=avgOf(w), cnt=countOf(w), rs=ratingsOf(w);
+  const ph=S.photos[w.id];
+  const buys=rs.filter(r=>r.b).length;
+  let h=`<article class="card wine" id="w-${w.id}"><div class="whead">`;
+  h+=ph?`<button class="thumb" data-view="${w.id}" type="button" aria-label="View label photo"><img class="thumb" src="${esc(ph)}" alt="Label of ${esc(w.name)}"></button>`
+       :(w.photo?`<div class="thumb empty" aria-label="Photo loading">…</div>`:`<button class="thumb empty" data-addphoto="${w.id}" type="button" aria-label="Add label photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>`);
+  h+=`<div style="min-width:0"><h3 class="wname">${esc(w.name)}</h3><div class="wmeta">${esc([w.vintage,w.varietal].filter(Boolean).join(" · "))}</div><div class="wmeta">${esc(stopName(w.stop))}${buys?` · <b style="color:var(--leaf)">${buys} buying</b>`:""}</div></div>`;
+  h+=`<div class="avg"><b>${avg?avg.toFixed(1):"–"}</b><span>${cnt}/4 rated</span></div></div><div class="raters">`;
+  for(const r of rs){
+    h+=`<div class="rater${r.p===me?" me":""}"><span class="who">${r.p}</span>${starRow(w.id,r.p,r.s)}
+      <button type="button" class="tog buy" aria-pressed="${!!r.b}" data-buy="${w.id}|${r.p}" aria-label="${r.p} wants to buy">${CART}</button>
+      <button type="button" class="tog fav" aria-pressed="${!!r.f}" data-fav="${w.id}|${r.p}" aria-label="${r.p}'s favorite of the stop">${HEART}</button></div>`;
+  }
+  h+=`</div>`;
+  const said=rs.filter(r=>r.n||(r.t&&Object.keys(r.t).length));
+  const open=openNotes.has(w.id);
+  if(open){
+    h+=`<div class="notes">`;
+    for(const r of rs){
+      const tg=r.t||{};
+      h+=`<div class="pnote"><span class="who">${r.p}</span><div class="tags">${NOTE_TAGS.map(t=>`<button type="button" aria-pressed="${!!tg[t]}" data-tag="${w.id}|${r.p}|${t}">${t}</button>`).join("")}</div>
+        <input class="field" id="n-${w.id}-${r.p}" data-note="${w.id}|${r.p}" placeholder="${r.p}’s notes" value="${esc(r.n||"")}"></div>`;
+    }
+    h+=`</div>`;
+  }else if(said.length){
+    h+=`<div class="saidlist">${said.map(r=>`<div><b>${r.p}:</b> <span class="q">${esc([Object.keys(r.t||{}).join(", "),r.n].filter(Boolean).join(" — "))}</span></div>`).join("")}</div>`;
+  }
+  h+=`<div class="wfoot"><button class="btn small" data-notes="${w.id}" type="button">${open?"Done with notes":"Tasting notes"}</button>
+     <span class="spacer"></span><button class="btn small ghost" data-edit="${w.id}" type="button">Edit</button></div></article>`;
+  return h;
+}
+function renderWines(){
+  const all=wines();
+  const stopsUsed=WINE_STOPS.filter(s=>all.some(w=>w.stop===s.id));
+  let h=`<div class="filters" role="group" aria-label="Filter by stop"><button class="chipbtn" aria-pressed="${wineFilter==="all"}" data-filter="all" type="button">All ${all.length}</button>${stopsUsed.map(s=>`<button class="chipbtn" aria-pressed="${wineFilter===s.id}" data-filter="${s.id}" type="button">${esc(s.name)} ${all.filter(w=>w.stop===s.id).length}</button>`).join("")}</div>`;
+  const list=wineFilter==="all"?all:all.filter(w=>w.stop===wineFilter);
+  if(!all.length){
+    h+=`<section class="card empty"><h3>No wines yet</h3><p>Tap <b>Add wine</b> at each pour. Snap the label, then each of you taps 1–5 stars. The cart means “I’d buy a bottle” and the heart marks your favorite of that stop.</p><button class="btn primary" data-addwine="" type="button">Add the first wine</button></section>`;
+    return h;
+  }
+  // newest first within the filter
+  for(const w of list.slice().reverse()) h+=wineCard(w);
+  return h;
+}
+
+/* ================= Ranking tab ================= */
+function renderRank(){
+  const all=wines(); const rated=all.filter(w=>countOf(w));
+  const ranked=rated.slice().sort((a,b)=>avgOf(b)-avgOf(a)||countOf(b)-countOf(a));
+  const buys=all.filter(w=>ratingsOf(w).some(r=>r.b));
+  let h=`<div class="bigstats"><div><b>${all.length}</b><span>wines</span></div><div><b>${buys.length}</b><span>to buy</span></div><div><b>${rated.length?(rated.reduce((a,w)=>a+avgOf(w),0)/rated.length).toFixed(1):"–"}</b><span>avg stars</span></div></div>`;
+  if(!rated.length){return h+`<section class="card empty"><h3>Nothing ranked yet</h3><p>Once wines get stars, the group ranking, the buy list and everyone’s top pick show up here.</p></section>`;}
+  h+=`<h2 class="sec">Group ranking</h2><section class="card">`;
+  ranked.forEach((w,i)=>{h+=`<div class="rank"><span class="n">${i+1}</span><div style="min-width:0"><div class="nm">${esc(w.name)}${w.vintage?` <span class="muted">${esc(w.vintage)}</span>`:""}</div>
+    <div class="sm">${esc(stopName(w.stop))} · ${ratingsOf(w).filter(r=>r.s).map(r=>`${r.p[0]} ${r.s}`).join(" · ")}</div></div><span class="sc">${avgOf(w).toFixed(1)}</span></div>`});
+  h+=`</section>`;
+  if(buys.length){
+    h+=`<h2 class="sec">Buy list</h2><section class="card">`;
+    for(const w of buys){const who=ratingsOf(w).filter(r=>r.b).map(r=>r.p);h+=`<div class="rank"><span class="n" style="color:var(--leaf)">${who.length}</span><div style="min-width:0"><div class="nm">${esc(w.name)}${w.vintage?` <span class="muted">${esc(w.vintage)}</span>`:""}</div><div class="sm">${esc(stopName(w.stop))} · ${who.join(", ")}</div></div><span></span></div>`}
+    h+=`</section>`;
+  }
+  h+=`<h2 class="sec">Everyone’s top pick</h2><div class="pgrid">`;
+  for(const p of PEOPLE){
+    const mine=all.map(w=>({w,r:(w.r||{})[p]||{}})).filter(x=>x.r.s).sort((a,b)=>b.r.s-a.r.s||(b.r.f?1:0)-(a.r.f?1:0));
+    const t=mine[0];
+    h+=`<div class="card"><h4>${p}</h4>${t?`<div class="nm" style="font-weight:600;overflow-wrap:anywhere">${esc(t.w.name)}</div><div class="sm muted" style="font-size:12.5px">${"★".repeat(t.r.s)} · ${mine.length} rated</div>`:`<div class="muted" style="font-size:13px">No stars yet</div>`}</div>`;
+  }
+  h+=`</div><h2 class="sec">By stop</h2><section class="card">`;
+  for(const s of WINE_STOPS){
+    const ws=rated.filter(w=>w.stop===s.id); if(!ws.length) continue;
+    const a=ws.reduce((x,w)=>x+avgOf(w),0)/ws.length;
+    h+=`<div class="rank"><span class="n">${ws.length}</span><div><div class="nm">${esc(s.name)}</div><div class="sm">${ws.length} rated</div></div><span class="sc">${a.toFixed(1)}</span></div>`;
+  }
+  return h+`</section>`;
+}
+
+/* ================= Render ================= */
+function render(){
+  const ae=document.activeElement;
+  if(ae&&(ae.matches("input.field,textarea"))&&$("#view").contains(ae)){pendingRender=true;return}
+  pendingRender=false;
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
+  $("#view").innerHTML=tab==="plan"?renderPlan():tab==="wines"?renderWines():renderRank();
+  $("#fab").hidden=tab!=="wines"||!wines().length;
+  paintSync();paintMe();
+}
+let pendingRender=false;
+document.addEventListener("focusout",()=>setTimeout(()=>{if(pendingRender)render()},0));
+listeners.add(render);
+setInterval(()=>{if(tab==="plan")render()},30000);
+
+/* ================= Actions ================= */
+function rate(wid,p,field,val){write(`main/wines/${wid}/r/${p}`,"patch",{[field]:val})}
+function setFav(wid,p){
+  const w=(S.main.wines||{})[wid]; if(!w) return;
+  const on=!((w.r||{})[p]||{}).f;
+  const patch={[`${wid}/r/${p}/f`]:on};
+  if(on) for(const o of wines()) if(o.id!==wid&&o.stop===w.stop&&((o.r||{})[p]||{}).f) patch[`${o.id}/r/${p}/f`]=false;
+  write("main/wines","patch",patch);
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,a"); if(!b) return;
+  const d=b.dataset;
+  if(d.tab){tab=d.tab;LS.set("napa.tab",tab);render();scrollTo(0,0);return}
+  if(d.go){tab=d.go;LS.set("napa.tab",tab);render();scrollTo(0,0);return}
+  if(d.ev){openEv.has(d.ev)?openEv.delete(d.ev):openEv.add(d.ev);render();return}
+  if(d.copy!==undefined){copy(d.copy);return}
+  if(d.star){const [w,p,i]=d.star.split("|");const cur=(((S.main.wines||{})[w]||{}).r||{})[p]||{};rate(w,p,"s",cur.s===+i?null:+i);return}
+  if(d.buy){const [w,p]=d.buy.split("|");const cur=(((S.main.wines||{})[w]||{}).r||{})[p]||{};rate(w,p,"b",cur.b?null:true);return}
+  if(d.fav){const [w,p]=d.fav.split("|");setFav(w,p);return}
+  if(d.tag){const [w,p,t]=d.tag.split("|");const cur=((((S.main.wines||{})[w]||{}).r||{})[p]||{}).t||{};write(`main/wines/${w}/r/${p}/t`,"patch",{[t]:cur[t]?null:true});return}
+  if(d.notes){openNotes.has(d.notes)?openNotes.delete(d.notes):openNotes.add(d.notes);render();return}
+  if(d.filter!==undefined){wineFilter=d.filter;tab="wines";LS.set("napa.tab",tab);render();scrollTo(0,0);return}
+  if(d.addwine!==undefined){wineSheet(null,d.addwine||currentWineStop());return}
+  if(d.edit){wineSheet(d.edit);return}
+  if(d.addphoto){wineSheet(d.addphoto,null,true);return}
+  if(d.view){const v=document.createElement("div");v.className="viewer";v.innerHTML=`<img src="${esc(S.photos[d.view])}" alt="Label photo">`;v.onclick=()=>v.remove();document.body.appendChild(v);return}
+  if(d.deltodo){write(`main/todos/${d.deltodo}`,"delete");return}
+});
+$("#fab").onclick=()=>wineSheet(null,currentWineStop());
+$("#mePill").onclick=()=>whoSheet();
+$("#syncPill").onclick=()=>syncSheet();
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset.todo){write(`main/todos/${t.dataset.todo}`,"patch",{done:t.checked||null});return}
+});
+document.addEventListener("focusout",e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.note){const [w,p]=t.dataset.note.split("|");const cur=((((S.main.wines||{})[w]||{}).r||{})[p]||{}).n||"";const v=t.value.trim();if(v!==cur)rate(w,p,"n",v||null);}
+  if(t.dataset&&t.dataset.todonote){const id=t.dataset.todonote;const v=t.value.trim();if(v!==(todo(id).note||""))write(`main/todos/${id}`,"patch",{note:v||null});}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.target.matches("input[data-note],input[data-todonote]"))e.target.blur()});
+document.addEventListener("submit",e=>{
+  if(e.target.id==="addTodo"){e.preventDefault();const v=$("#newTodo").value.trim();if(!v)return;write(`main/todos/${uid()}`,"put",{t:v});}
+});
+
+/* ================= Sheets ================= */
+function openSheet(html,onMount){
+  const L=$("#layer");L.innerHTML=`<div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true"><div class="wrap">${html}</div></div>`;
+  L.querySelector(".scrim").onclick=closeSheet;
+  onMount&&onMount(L.querySelector(".sheet"));
+}
+function closeSheet(){$("#layer").innerHTML=""}
+addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+
+function whoSheet(first){
+  openSheet(`<h3>${first?"Welcome. Who’s holding this phone?":"Who’s holding this phone?"}</h3>
+    <p class="hint">Your row is highlighted on every wine. You can still tap stars for anyone, so one phone can log for the whole table.</p>
+    <div class="whoPick">${PEOPLE.map(p=>`<button type="button" aria-pressed="${p===me}" data-me="${p}">${p}</button>`).join("")}</div>`,
+  s=>s.querySelectorAll("[data-me]").forEach(b=>b.onclick=()=>{me=b.dataset.me;LS.set("napa.me",me);closeSheet();render();}));
+}
+
+function syncSheet(){
+  const on=!!S.db;
+  openSheet(`<h3>Share with the group</h3>
+    ${on?`<p>Sync is <b>${S.status==="live"?"live":S.status==="denied"?"blocked by the database rules":"on, waiting for a connection"}</b>. Everything you log reaches the other phones within a second or two.${S.outbox.length?` ${S.outbox.length} change(s) waiting to send.`:""}</p>
+      <label>Send this link to Shawna, Meg and Josh<input class="field mono" id="shareLink" readonly value="${esc(shareLink())}"></label>
+      <div class="row"><button class="btn primary" id="copyLink" type="button">Copy link</button></div>
+      <p class="hint">Anyone with the link can read and add to this trip, so share it only with the four of you. No accounts or apps needed. Opening it once on each phone saves the setting.</p>`
+     :`<p>Right now wines save on this phone only. To share one live list across all four phones, connect a free Firebase database. It takes about 5 minutes, once.</p>
+      <ol class="steps">
+        <li>On a laptop, go to <b>console.firebase.google.com</b> and sign in with Google.</li>
+        <li><b>Create a project</b> (any name, e.g. napa-2026). Skip Google Analytics.</li>
+        <li>In the left menu: <b>Build → Realtime Database → Create database</b>. Pick the US location, then <b>Start in test mode</b>.</li>
+        <li>Copy the address shown at the top of the Data tab. It looks like <span class="mono">https://napa-2026-default-rtdb.firebaseio.com</span>.</li>
+        <li>Paste it below, then send the group the link this screen gives you.</li>
+      </ol>`}
+    <label>Database address<input class="field mono" id="dbUrl" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://….firebaseio.com" value="${esc(S.db)}"></label>
+    <div class="row"><button class="btn ${on?"":"primary"}" id="saveDb" type="button">${on?"Update address":"Connect"}</button>${on?`<button class="btn ghost" id="offDb" type="button">Turn sync off</button>`:""}<span class="spacer" style="flex:1"></span><button class="btn ghost" id="closeS" type="button">Close</button></div>
+    <p class="hint">Test-mode databases stop accepting writes after 30 days, which is plenty for this weekend. Backup: <button class="btn small ghost" id="copyJson" type="button">Copy all data</button></p>`,
+  s=>{
+    s.querySelector("#closeS").onclick=closeSheet;
+    s.querySelector("#saveDb").onclick=async()=>{if(await useDb(s.querySelector("#dbUrl").value))syncSheet()};
+    const off=s.querySelector("#offDb"); if(off) off.onclick=()=>{useDb("");syncSheet()};
+    const cl=s.querySelector("#copyLink"); if(cl) cl.onclick=()=>copy(shareLink());
+    s.querySelector("#copyJson").onclick=()=>copy(JSON.stringify({main:S.main},null,1));
+  });
+}
+
+function compress(file){
+  return new Promise((res,rej)=>{
+    const img=new Image(),url=URL.createObjectURL(file);
+    img.onload=()=>{
+      const max=900, sc=Math.min(1,max/Math.max(img.width,img.height));
+      const c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+      let q=.72,d=c.toDataURL("image/jpeg",q);
+      while(d.length>180000&&q>.35){q-=.1;d=c.toDataURL("image/jpeg",q)}
+      res(d);
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("Couldn’t read that photo"))};
+    img.src=url;
+  });
+}
+
+function wineSheet(id,stop,photoFirst){
+  const w=id?(S.main.wines||{})[id]:null;
+  let photo=id?S.photos[id]||null:null, photoChanged=false, armedDelete=false;
+  const st=w?w.stop:stop;
+  openSheet(`<h3>${w?"Edit wine":"Add a wine"}</h3>
+    <div class="photoPick"><img id="pv" alt="" ${photo?`src="${esc(photo)}"`:"hidden"}>
+      <label class="btn" style="flex-direction:row;color:var(--ink);font-size:15px">${photo?"Retake photo":"Snap the label"}<input type="file" id="ph" accept="image/*" capture="environment" hidden></label></div>
+    <label>Wine<input class="field" id="wn" placeholder="e.g. Le Rêve Blanc de Blancs" value="${esc(w?w.name:"")}" autocomplete="off"></label>
+    <div class="grid2"><label>Varietal<input class="field" id="wv" list="vlist" placeholder="Pinot Noir" value="${esc(w?w.varietal||"":"")}"></label>
+      <label>Vintage<input class="field" id="wy" inputmode="numeric" maxlength="4" placeholder="2021" value="${esc(w?w.vintage||"":"")}"></label></div>
+    <datalist id="vlist">${VARIETALS.map(v=>`<option value="${esc(v)}">`).join("")}</datalist>
+    <label>Where<select class="field" id="ws">${WINE_STOPS.map(s=>`<option value="${s.id}" ${s.id===st?"selected":""}>${esc(s.name)}</option>`).join("")}</select></label>
+    ${w?"":`<label>${me?`Your stars, ${me}`:"Your stars"} (optional)<div class="stars" id="myStars">${[1,2,3,4,5].map(i=>`<button type="button" class="offs" data-ms="${i}" aria-label="${i} stars">${STAR}</button>`).join("")}</div></label>`}
+    <div class="row"><button class="btn primary" id="saveW" type="button">${w?"Save":"Add wine"}</button><button class="btn ghost" id="cancelW" type="button">Cancel</button>
+      ${w?`<span style="flex:1"></span><button class="btn ghost" id="delW" type="button" style="color:var(--warn)">Delete</button>`:""}</div>`,
+  s=>{
+    let my=0;
+    s.querySelectorAll("[data-ms]").forEach(b=>b.onclick=()=>{my=+b.dataset.ms===my?0:+b.dataset.ms;s.querySelectorAll("[data-ms]").forEach(x=>x.className=+x.dataset.ms<=my?"on":"offs")});
+    const ph=s.querySelector("#ph"),pv=s.querySelector("#pv");
+    ph.onchange=async()=>{const f=ph.files[0];if(!f)return;try{photo=await compress(f);photoChanged=true;pv.src=photo;pv.hidden=false}catch(err){toast(err.message)}};
+    if(photoFirst) setTimeout(()=>ph.click(),50); else if(!w) setTimeout(()=>s.querySelector("#wn").focus(),250);
+    s.querySelector("#cancelW").onclick=closeSheet;
+    const del=s.querySelector("#delW");
+    if(del) del.onclick=()=>{if(!armedDelete){armedDelete=true;del.textContent="Tap again to delete";return}
+      write(`main/wines/${id}`,"delete");if(S.photos[id])write(`photos/${id}`,"delete");closeSheet();toast("Deleted")};
+    s.querySelector("#saveW").onclick=()=>{
+      const name=s.querySelector("#wn").value.trim();
+      if(!name){s.querySelector("#wn").focus();toast("Give the wine a name");return}
+      const data={name,varietal:s.querySelector("#wv").value.trim()||null,vintage:s.querySelector("#wy").value.trim()||null,stop:s.querySelector("#ws").value,photo:!!photo||null};
+      const wid=id||uid();
+      if(photoChanged&&photo) write(`photos/${wid}`,"put",photo);
+      if(w) write(`main/wines/${wid}`,"patch",data);
+      else{data.at=Date.now();data.by=me||null;if(my&&me)data.r={[me]:{s:my}};write(`main/wines/${wid}`,"put",data);}
+      closeSheet();
+      if(!w){tab="wines";wineFilter="all";LS.set("napa.tab",tab);render();scrollTo(0,0);toast("Added. Now everyone rate it.")}
+    };
+  });
+}
+
+/* ================= Boot ================= */
+(function boot(){
+  const m=location.hash.match(/db=([^&]+)/);
+  if(m){useDb(decodeURIComponent(m[1]),{silent:true});history.replaceState(null,"",location.pathname+location.search);toast("Connected to the group list")}
+  else if(S.db) connect();
+  if(S.outbox.length) flush();
+  render();
+  if(!me) whoSheet(true);
+  if("serviceWorker" in navigator&&location.protocol==="https:") navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});
+})();
+</script>
+</body>
+</html>
