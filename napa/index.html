@@ -690,7 +690,8 @@ function chargeSheet(id,idea){
 /* One-time charges added after launch. Written once per database (marker under main/seeded), so a deleted charge stays deleted. */
 const SEEDS=[{key:"lodgeMJ",id:"lodge-mj",data:{t:"The Lodge at Sonoma: Meg & Josh’s room",c:87945,paid:"c1",split:"c2",note:"Cottage King Patio junior suite, Nov 27–29. Conf. 80461029",at:1}},
  {key:"farNiente",id:"far-niente",data:{t:"Far Niente: Great Hall Heritage tour & tasting ×4",c:64650,paid:"c1",split:"even",note:"$600 + 7.75% tax, paid on Tock",at:2}},
- {key:"quintessa",id:"quintessa",data:{t:"Quintessa: Quintessential tasting ×4",c:96975,paid:"c1",split:"even",note:"$900 + tax. Purchase 1118872",at:3}}];
+ {key:"quintessa",id:"quintessa",data:{t:"Quintessa: Quintessential tasting ×4",c:96975,paid:"c1",split:"even",note:"$900 + tax. Purchase 1118872",at:3}},
+ {key:"apex",id:"apex",data:{t:"Apex Napa tour",c:125000,paid:"c1",split:"even",note:"Reservation #93765, Saturday 8:45 AM – 6:45 PM",at:4}}];
 function seedOnce(){
   const done=(S.main.seeded)||{}; const patch={};
   for(const x of SEEDS) if(!done[x.key]){patch[`charges/${x.id}`]=x.data;patch[`seeded/${x.key}`]=true;}
