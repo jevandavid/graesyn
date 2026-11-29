@@ -622,7 +622,7 @@ const CHARGE_IDEAS=[
  {t:"Rental car",paid:"c1",split:"even"},
  {t:"Gas",paid:"c1",split:"even"}
 ];
-const ON_OWN=["Wine tastings (Domaine Carneros, Far Niente, Quintessa)","Jevan & Shawna’s room at The Lodge (Meg & Josh’s room is in the charges above)","Airfare","Meals and Plaza cocktails (El Dorado Kitchen, Auberge du Soleil lunch, Saturday dinner), already split at the table","Wine purchases","Resort extras (bar, coffee, parking)"];
+const ON_OWN=["Domaine Carneros tasting","Jevan & Shawna’s room at The Lodge (Meg & Josh’s room is in the charges above)","Airfare","Meals and Plaza cocktails (El Dorado Kitchen, Auberge du Soleil lunch, Saturday dinner), already split at the table","Wine purchases","Resort extras (bar, coffee, parking)"];
 const money=c=>(c<0?"-":"")+"$"+(Math.abs(c)/100).toLocaleString("en-US",{minimumFractionDigits:Math.abs(c)%100?2:0,maximumFractionDigits:2});
 const charges=()=>Object.entries(S.main.charges||{}).map(([id,x])=>({id,...x})).filter(x=>x&&x.t).sort((a,b)=>(a.at||0)-(b.at||0));
 function shareOf(x,cp){const c=x.c||0;if(x.split==="even")return cp==="c1"?Math.floor(c/2):c-Math.floor(c/2);return x.split===cp?c:0}
@@ -693,7 +693,9 @@ function chargeSheet(id,idea){
 }
 
 /* One-time charges added after launch. Written once per database (marker under main/seeded), so a deleted charge stays deleted. */
-const SEEDS=[{key:"lodgeMJ",id:"lodge-mj",data:{t:"The Lodge at Sonoma: Meg & Josh’s room",c:87945,paid:"c1",split:"c2",note:"Cottage King Patio junior suite, Nov 27–29. Conf. 80461029",at:1}}];
+const SEEDS=[{key:"lodgeMJ",id:"lodge-mj",data:{t:"The Lodge at Sonoma: Meg & Josh’s room",c:87945,paid:"c1",split:"c2",note:"Cottage King Patio junior suite, Nov 27–29. Conf. 80461029",at:1}},
+ {key:"farNiente",id:"far-niente",data:{t:"Far Niente: Great Hall Heritage tour & tasting ×4",c:64650,paid:"c1",split:"even",note:"$600 + 7.75% tax, paid on Tock",at:2}},
+ {key:"quintessa",id:"quintessa",data:{t:"Quintessa: Quintessential tasting ×4",c:96975,paid:"c1",split:"even",note:"$900 + tax. Purchase 1118872",at:3}}];
 function seedOnce(){
   const done=(S.main.seeded)||{}; const patch={};
   for(const x of SEEDS) if(!done[x.key]){patch[`charges/${x.id}`]=x.data;patch[`seeded/${x.key}`]=true;}
