@@ -55,7 +55,8 @@
   color-scheme:dark}
 *{box-sizing:border-box}
 :root{padding-top:env(safe-area-inset-top,0px)}
-html,body{margin:0;overflow-x:hidden;max-width:100%;overscroll-behavior-y:none}
+html,body{margin:0}
+body{overflow-x:clip}
 body{background:var(--bg);color:var(--ink);font:17px/1.5 var(--f-body);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 [hidden]{display:none!important}
@@ -500,7 +501,7 @@ function evDetails(e){
 }
 function renderPlan(){
   const n=nowPT();
-  let h=nowCard();
+  let h=`<div id="nowSlot">${nowCard()}</div>`;
   h+=`<h2 class="sec">Still to finalize (adulting)</h2><section class="card" id="todos">`;
   const custom=Object.entries(S.main.todos||{}).filter(([id,t])=>t&&t.t&&!DEFAULT_TODOS.find(d=>d.id===id)).map(([id,t])=>({id,t:t.t,field:"Note"}));
   for(const d of [...DEFAULT_TODOS,...custom]){
@@ -719,7 +720,8 @@ function render(){
 let pendingRender=false, lastHtml="";
 document.addEventListener("focusout",()=>setTimeout(()=>{if(pendingRender)render()},0));
 listeners.add(render);
-setInterval(()=>{if(tab==="plan")render()},30000);
+/* Clock tick: refresh only the Now card, never the whole page, so scrolling is never interrupted. */
+setInterval(()=>{if(tab!=="plan")return;const el=document.getElementById("nowSlot");if(!el)return;const h=nowCard();if(el.innerHTML!==h)el.innerHTML=h;},30000);
 
 /* ================= Actions ================= */
 function rate(wid,p,field,val){write(`main/wines/${wid}/r/${p}`,"patch",{[field]:val})}

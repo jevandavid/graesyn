@@ -45,7 +45,8 @@
   --claret:#D65E80; --claret-ink:#1A0F14; --claret-soft:#3A2030; --leaf:#9BBB8C; --leaf-soft:#25301F; --gold:#E2B451; color-scheme:dark}
 *{box-sizing:border-box}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html,body{margin:0;overflow-x:hidden;max-width:100%;overscroll-behavior-y:none}
+html,body{margin:0}
+body{overflow-x:clip}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-body);-webkit-text-size-adjust:100%}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 .wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
