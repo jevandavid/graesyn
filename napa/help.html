@@ -7,7 +7,21 @@
 <title>Napa Field Guide</title>
 <meta name="theme-color" content="#7B1E3A">
 <script>
-(function(){function fit(){var de=document.documentElement;de.style.zoom="";if(!window.matchMedia||!matchMedia("(pointer:coarse)").matches)return;var sw=Math.min(screen.width,screen.height);if(innerWidth>innerHeight)sw=Math.max(screen.width,screen.height);var r=de.clientWidth/sw;if(r>1.1&&r<4)de.style.zoom=r.toFixed(3)}fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)})})();
+(function(){
+  var lastKey="";
+  function fit(){
+    if(!window.matchMedia||!matchMedia("(pointer:coarse)").matches) return;
+    var landscape=innerWidth>innerHeight;
+    var sw=landscape?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);
+    var key=sw+"|"+landscape; if(key===lastKey) return; lastKey=key;
+    var de=document.documentElement; de.style.zoom="";
+    var r=de.clientWidth/sw;
+    if(r>1.1&&r<4) de.style.zoom=r.toFixed(3);
+  }
+  /* Re-fit only when the screen width or orientation really changes. iOS fires "resize" whenever the address bar
+     moves during scrolling; those are ignored (same key), which is what stopped the page jumping. */
+  fit(); addEventListener("orientationchange",function(){setTimeout(fit,350)}); addEventListener("resize",fit);
+})();
 </script>
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +45,7 @@
   --claret:#D65E80; --claret-ink:#1A0F14; --claret-soft:#3A2030; --leaf:#9BBB8C; --leaf-soft:#25301F; --gold:#E2B451; color-scheme:dark}
 *{box-sizing:border-box}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html,body{margin:0;overflow-x:hidden;max-width:100%}
+html,body{margin:0;overflow-x:hidden;max-width:100%;overscroll-behavior-y:none}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-body);-webkit-text-size-adjust:100%}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 .wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}

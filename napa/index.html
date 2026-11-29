@@ -10,15 +10,19 @@
 /* Some phone browsers (desktop-site mode, page zoom) lay the page out far wider than the screen and shrink it.
    On touch screens, scale the page back up so one CSS pixel matches one screen point. */
 (function(){
+  var lastKey="";
   function fit(){
-    var de=document.documentElement; de.style.zoom="";
     if(!window.matchMedia||!matchMedia("(pointer:coarse)").matches) return;
-    var sw=Math.min(screen.width,screen.height), landscape=innerWidth>innerHeight;
-    if(landscape) sw=Math.max(screen.width,screen.height);
+    var landscape=innerWidth>innerHeight;
+    var sw=landscape?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);
+    var key=sw+"|"+landscape; if(key===lastKey) return; lastKey=key;
+    var de=document.documentElement; de.style.zoom="";
     var r=de.clientWidth/sw;
     if(r>1.1&&r<4) de.style.zoom=r.toFixed(3);
   }
-  fit(); addEventListener("resize",fit); addEventListener("orientationchange",function(){setTimeout(fit,300)});
+  /* Re-fit only when the screen width or orientation really changes. iOS fires "resize" whenever the address bar
+     moves during scrolling; those are ignored (same key), which is what stopped the page jumping. */
+  fit(); addEventListener("orientationchange",function(){setTimeout(fit,350)}); addEventListener("resize",fit);
 })();
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -51,7 +55,7 @@
   color-scheme:dark}
 *{box-sizing:border-box}
 :root{padding-top:env(safe-area-inset-top,0px)}
-html,body{margin:0;overflow-x:hidden;max-width:100%}
+html,body{margin:0;overflow-x:hidden;max-width:100%;overscroll-behavior-y:none}
 body{background:var(--bg);color:var(--ink);font:17px/1.5 var(--f-body);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 [hidden]{display:none!important}
@@ -706,11 +710,13 @@ function render(){
   if(ae&&(ae.matches("input.field,textarea"))&&$("#view").contains(ae)){pendingRender=true;return}
   pendingRender=false;
   document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
-  $("#view").innerHTML=tab==="split"?renderSplit():tab==="plan"?renderPlan():tab==="wines"?renderWines():renderRank();
+  const html=tab==="split"?renderSplit():tab==="plan"?renderPlan():tab==="wines"?renderWines():renderRank();
+  /* Skip identical redraws (the 30-second clock tick, sync echoes of our own writes) so the page never jumps while scrolling. */
+  if(html!==lastHtml||$("#view").dataset.tab!==tab){const y=scrollY;$("#view").innerHTML=html;$("#view").dataset.tab=tab;lastHtml=html;if(Math.abs(scrollY-y)>1)scrollTo(0,y);}
   $("#fab").hidden=tab!=="wines"||!wines().length;
   paintSync();paintMe();
 }
-let pendingRender=false;
+let pendingRender=false, lastHtml="";
 document.addEventListener("focusout",()=>setTimeout(()=>{if(pendingRender)render()},0));
 listeners.add(render);
 setInterval(()=>{if(tab==="plan")render()},30000);
