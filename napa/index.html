@@ -622,10 +622,9 @@ const CHARGE_IDEAS=[
  {t:"Rental car",paid:"c1",split:"even"},
  {t:"Gas",paid:"c1",split:"even"},
  {t:"Plaza cocktails",paid:"c1",split:"even"},
- {t:"Resort extras (bar, coffee, parking)",paid:"c1",split:"even"},
- {t:"Wine bottles for Meg & Josh",paid:"c1",split:"c2",note:"Bottles on Jevan’s card that went home with Meg & Josh."}
+ {t:"Resort extras (bar, coffee, parking)",paid:"c1",split:"even"}
 ];
-const ON_OWN=["Wine tastings (Domaine Carneros, Far Niente, Quintessa)","Hotel rooms at The Lodge","Airfare","Meals (El Dorado Kitchen, Auberge du Soleil lunch, Saturday dinner), already split at the table"];
+const ON_OWN=["Wine tastings (Domaine Carneros, Far Niente, Quintessa)","Hotel rooms at The Lodge","Airfare","Meals (El Dorado Kitchen, Auberge du Soleil lunch, Saturday dinner), already split at the table","Wine purchases"];
 const money=c=>(c<0?"-":"")+"$"+(Math.abs(c)/100).toLocaleString("en-US",{minimumFractionDigits:Math.abs(c)%100?2:0,maximumFractionDigits:2});
 const charges=()=>Object.entries(S.main.charges||{}).map(([id,x])=>({id,...x})).filter(x=>x&&x.t).sort((a,b)=>(a.at||0)-(b.at||0));
 function shareOf(x,cp){const c=x.c||0;if(x.split==="even")return cp==="c1"?Math.floor(c/2):c-Math.floor(c/2);return x.split===cp?c:0}
