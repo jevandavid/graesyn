@@ -64,7 +64,7 @@ a{color:var(--claret)}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:10px;padding-block:10px}
 .brand{flex:1;min-width:0}
-.brand h1{font:800 22px/1.1 var(--f-display);white-space:nowrap;margin:0;letter-spacing:-.01em}
+.brand h1{font:800 22px/1.1 var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0;letter-spacing:-.01em}
 .brand small{display:block;color:var(--muted);font-size:14px}
 .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 12px;font-size:15px;font-weight:600;white-space:nowrap}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
@@ -82,6 +82,16 @@ nav.tabs button[aria-selected="true"]{color:var(--claret)}
 .helpcard{display:flex;align-items:center;gap:12px;justify-content:space-between;text-decoration:none;color:var(--ink)}
 .helpcard b{font:700 19px/1.2 var(--f-display)}
 #helpPill{text-decoration:none;color:var(--ink);font-weight:800;min-width:40px;justify-content:center}
+.helpcard{width:100%;text-align:left;font:inherit}
+.kvs{display:flex;justify-content:space-between;gap:8px;font-size:15px;color:var(--muted);padding-top:4px}
+.kvs b{color:var(--ink);font-size:16px}
+.chg{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.chg:first-child{border-top:0}
+.chg .cl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.chg b{font-size:17px}
+.chg .sm{font-size:14.5px;color:var(--muted)}
+.chg .sc{font-size:17px;font-weight:700}
+.ideas button{font-size:15px;padding:8px 12px}
 h2.sec{font:700 15px/1 var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:6px 0 -6px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
 .mono{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums}
@@ -497,6 +507,7 @@ function renderPlan(){
   }
   h+=`<form class="row" id="addTodo" style="margin-top:8px"><input class="field" id="newTodo" placeholder="Add a task nobody will volunteer for" style="flex:1;min-width:0"><button class="btn small" type="submit">Add</button></form></section>`;
   h+=`<a class="card helpcard" href="help.html"><span><b>Someone just said “terroir.”</b><br><span class="hint">Open the field guide: what to say, what it means, and how to swirl without redecorating.</span></span><span class="btn small">Help</span></a>`;
+  {const {xs,T}=damage();h+=`<button class="card helpcard" data-go="split" type="button"><span><b>The Damage</b><br><span class="hint">${xs.length?(Math.abs(T.net)<1?"All square. Suspiciously so.":`${COUPLES[T.net>0?"c2":"c1"]} owe ${money(Math.abs(T.net))}`):"Charges per couple, and who owes whom."}</span></span><span class="btn small">Open</span></button>`;}
   for(const d of PLAN){
     h+=`<section class="day card"><h3>${d.name}</h3><div class="dsub">${d.sub} · Nov ${d.day.slice(8)}</div>`;
     for(const e of EV.filter(x=>x.s.startsWith(d.day))){
@@ -597,7 +608,95 @@ function renderRank(){
     const a=ws.reduce((x,w)=>x+avgOf(w),0)/ws.length;
     h+=`<div class="rank"><span class="n">${ws.length}</span><div><div class="nm">${esc(s.name)}</div><div class="sm">${ws.length} rated</div></div><span class="sc">${a.toFixed(1)}</span></div>`;
   }
-  return h+`</section>`;
+  return h+`</section><button class="card helpcard" data-go="split" type="button"><span><b>The Damage</b><br><span class="hint">What all this cost, per couple.</span></span><span class="btn small">Open</span></button>`;
+}
+
+
+/* ================= The Damage (charges per couple) =================
+   main/charges/<id> = {t, c (cents), paid:"c1"|"c2", split:"even"|"c1"|"c2", at, note?}       */
+const COUPLES={c1:"Jevan & Shawna",c2:"Meg & Josh"};
+const CHARGE_IDEAS=[
+ {t:"Apex Napa tour",c:125000,split:"even",note:"Overtime $125/hr after 6:45 PM. Add the driver tip separately."},
+ {t:"Apex driver tip",split:"even"},
+ {t:"The Lodge at Sonoma",split:"even",note:"If each couple paid their own room, use “That couple only.”"},
+ {t:"Flights",split:"even"},
+ {t:"Rental car",split:"even"},
+ {t:"Gas",split:"even"},
+ {t:"Domaine Carneros tasting",split:"even"},
+ {t:"El Dorado Kitchen",split:"even"},
+ {t:"Far Niente tasting",split:"even"},
+ {t:"Auberge du Soleil lunch",split:"even"},
+ {t:"Quintessa tasting",split:"even"},
+ {t:"Saturday dinner",split:"even"},
+ {t:"Plaza cocktails",split:"even"},
+ {t:"Wine purchases",split:"c1",note:"Bottles are usually per couple. Pick whose they are."}
+];
+const money=c=>(c<0?"-":"")+"$"+(Math.abs(c)/100).toLocaleString("en-US",{minimumFractionDigits:Math.abs(c)%100?2:0,maximumFractionDigits:2});
+const charges=()=>Object.entries(S.main.charges||{}).map(([id,x])=>({id,...x})).filter(x=>x&&x.t).sort((a,b)=>(a.at||0)-(b.at||0));
+function shareOf(x,cp){const c=x.c||0;if(x.split==="even")return cp==="c1"?Math.floor(c/2):c-Math.floor(c/2);return x.split===cp?c:0}
+function damage(){
+  const xs=charges();const T={total:0,c1:{paid:0,owes:0},c2:{paid:0,owes:0}};
+  for(const x of xs){T.total+=x.c||0;T[x.paid==="c2"?"c2":"c1"].paid+=x.c||0;T.c1.owes+=shareOf(x,"c1");T.c2.owes+=shareOf(x,"c2")}
+  T.net=T.c1.paid-T.c1.owes; // >0: couple 2 owes couple 1
+  return {xs,T};
+}
+function renderSplit(){
+  const {xs,T}=damage();
+  let h=`<div class="row"><button class="btn small" data-go="plan" type="button">← Back</button></div>
+   <section class="now"><span class="label">The Damage</span>`;
+  if(!xs.length) h+=`<h3>Nothing owed yet</h3><p>Blissful ignorance. Add the charges below and the app works out who owes whom.</p>`;
+  else if(Math.abs(T.net)<1) h+=`<h3>Perfectly even</h3><p>Nobody owes anybody. Frame this screen.</p>`;
+  else{const from=T.net>0?"c2":"c1",to=T.net>0?"c1":"c2";
+    h+=`<h3>${COUPLES[from]} owe ${COUPLES[to]} ${money(Math.abs(T.net))}</h3><p>Settle up by Venmo, Zelle or one very expensive bottle.</p>`;}
+  h+=`<div class="next"><span>Trip total so far</span><span class="mono">${money(T.total)}</span></div></section>`;
+  h+=`<div class="pgrid">${["c1","c2"].map(cp=>`<div class="card"><h4>${COUPLES[cp]}</h4>
+     <div class="kvs"><span>Their share</span><b class="mono">${money(T[cp].owes)}</b></div>
+     <div class="kvs"><span>Paid so far</span><b class="mono">${money(T[cp].paid)}</b></div></div>`).join("")}</div>`;
+  h+=`<h2 class="sec">Charges</h2><section class="card">`;
+  if(!xs.length) h+=`<p class="hint" style="margin:0">No charges yet. Tap a shortcut below, or add your own.</p>`;
+  for(const x of xs){
+    const sp=x.split==="even"?"Split 50/50":`${COUPLES[x.split]} only`;
+    h+=`<button class="chg" data-chg="${x.id}" type="button"><span class="cl"><b>${esc(x.t)}</b><span class="sm">Paid by ${COUPLES[x.paid]||"?"} · ${sp}${x.note?` · ${esc(x.note)}`:""}</span>
+      <span class="sm">${COUPLES.c1.split(" ")[0]} &amp; ${COUPLES.c1.split(" ")[2]} ${money(shareOf(x,"c1"))} · ${COUPLES.c2.split(" ")[0]} &amp; ${COUPLES.c2.split(" ")[2]} ${money(shareOf(x,"c2"))}</span></span>
+      <span class="sc mono">${money(x.c||0)}</span></button>`;
+  }
+  h+=`<div class="row" style="margin-top:10px"><button class="btn primary" data-addchg="" type="button">Add a charge</button></div></section>`;
+  const have=new Set(xs.map(x=>x.t.toLowerCase()));
+  const ideas=CHARGE_IDEAS.filter(i=>!have.has(i.t.toLowerCase()));
+  if(ideas.length) h+=`<h2 class="sec">Shortcuts (things we definitely paid for)</h2><div class="tags ideas">${ideas.map(i=>`<button type="button" data-idea="${CHARGE_IDEAS.indexOf(i)}">+ ${esc(i.t)}${i.c?` ${money(i.c)}`:""}</button>`).join("")}</div>`;
+  h+=`<p class="hint">Splits are between the two couples, not the four of us individually. Anyone can add or fix a charge, and everyone sees it live. Please don’t round in your own favor. We will notice.</p>`;
+  return h;
+}
+function chargeSheet(id,idea){
+  const x=id?(S.main.charges||{})[id]:null;
+  const v=x||idea||{split:"even"};
+  let armed=false;
+  openSheet(`<h3>${x?"Edit charge":"Add a charge"}</h3>
+    <label>What<input class="field" id="ct" value="${esc(v.t||"")}" placeholder="e.g. Saturday dinner" autocomplete="off"></label>
+    <label>Amount (total, tax and tip in)<input class="field mono" id="cc" inputmode="decimal" value="${v.c?(v.c/100).toFixed(2):""}" placeholder="0.00"></label>
+    <label>Who paid<select class="field" id="cp"><option value="c1" ${v.paid!=="c2"?"selected":""}>${COUPLES.c1}</option><option value="c2" ${v.paid==="c2"?"selected":""}>${COUPLES.c2}</option></select></label>
+    <label>Split<select class="field" id="cs">
+      <option value="even" ${v.split==="even"?"selected":""}>50/50 between the couples</option>
+      <option value="c1" ${v.split==="c1"?"selected":""}>${COUPLES.c1} only</option>
+      <option value="c2" ${v.split==="c2"?"selected":""}>${COUPLES.c2} only</option></select></label>
+    <label>Note (optional)<input class="field" id="cn" value="${esc(v.note&&x?v.note:"")}" placeholder="${esc(v.note&&!x?v.note:"Anything worth remembering")}"></label>
+    <div class="row"><button class="btn primary" id="saveC" type="button">${x?"Save":"Add charge"}</button><button class="btn ghost" id="cancelC" type="button">Cancel</button>
+      ${x?`<span style="flex:1"></span><button class="btn ghost" id="delC" type="button" style="color:var(--warn)">Delete</button>`:""}</div>`,
+  s=>{
+    s.querySelector("#cancelC").onclick=closeSheet;
+    setTimeout(()=>s.querySelector(v.t?"#cc":"#ct").focus(),250);
+    const del=s.querySelector("#delC");
+    if(del) del.onclick=()=>{if(!armed){armed=true;del.textContent="Really? Tap again";return}write(`main/charges/${id}`,"delete");closeSheet();toast("Charge deleted. Lucky you.")};
+    s.querySelector("#saveC").onclick=()=>{
+      const t=s.querySelector("#ct").value.trim();
+      const c=Math.round(parseFloat(s.querySelector("#cc").value.replace(/[^0-9.]/g,""))*100);
+      if(!t){toast("What was it for? “Stuff” doesn’t count.");return}
+      if(!(c>0)){toast("Enter an amount. Wishful thinking isn’t a number.");return}
+      const data={t,c,paid:s.querySelector("#cp").value,split:s.querySelector("#cs").value,note:s.querySelector("#cn").value.trim()||null};
+      if(x) write(`main/charges/${id}`,"patch",data); else {data.at=Date.now();write(`main/charges/${uid()}`,"put",data);}
+      closeSheet();toast(x?"Updated.":"Added to the damage.");
+    };
+  });
 }
 
 /* ================= Render ================= */
@@ -606,7 +705,7 @@ function render(){
   if(ae&&(ae.matches("input.field,textarea"))&&$("#view").contains(ae)){pendingRender=true;return}
   pendingRender=false;
   document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
-  $("#view").innerHTML=tab==="plan"?renderPlan():tab==="wines"?renderWines():renderRank();
+  $("#view").innerHTML=tab==="split"?renderSplit():tab==="plan"?renderPlan():tab==="wines"?renderWines():renderRank();
   $("#fab").hidden=tab!=="wines"||!wines().length;
   paintSync();paintMe();
 }
@@ -629,6 +728,9 @@ document.addEventListener("click",e=>{
   const d=b.dataset;
   if(d.tab){tab=d.tab;LS.set("napa.tab",tab);render();scrollTo(0,0);return}
   if(d.go){tab=d.go;LS.set("napa.tab",tab);render();scrollTo(0,0);return}
+  if(d.addchg!==undefined){chargeSheet(null);return}
+  if(d.chg){chargeSheet(d.chg);return}
+  if(d.idea!==undefined){chargeSheet(null,CHARGE_IDEAS[+d.idea]);return}
   if(d.ev){openEv.has(d.ev)?openEv.delete(d.ev):openEv.add(d.ev);render();return}
   if(d.copy!==undefined){copy(d.copy);return}
   if(d.star){const [w,p,i]=d.star.split("|");const cur=(((S.main.wines||{})[w]||{}).r||{})[p]||{};rate(w,p,"s",cur.s===+i?null:+i);return}
@@ -760,6 +862,7 @@ function wineSheet(id,stop,photoFirst){
 
 /* ================= Boot ================= */
 (function boot(){
+  if(location.hash==="#damage"){tab="split";}
   const m=location.hash.match(/db=([^&]+)/);
   if(m){useDb(decodeURIComponent(m[1]),{silent:true});history.replaceState(null,"",location.pathname+location.search);toast("Connected. Big Grape is watching.")}
   else if(LS.get("napa.db",null)===null) useDb(DEFAULT_DB,{silent:true}); /* first open: join the group database, uploading anything logged on this phone */

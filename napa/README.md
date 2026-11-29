@@ -6,6 +6,7 @@ Trip companion for Jevan, Shawna, Meg and Josh. Live at https://jevandavid.githu
 - **Wines**: log every pour with a label photo, varietal and vintage. Each person gives 1–5 stars, a cart ("I'd buy a bottle") and a heart (favorite of that stop), plus tasting-note tags and text.
 - **Ranking**: group ranking, buy list, everyone's top pick, and average by stop.
 - **Field Guide** (`help.html`, the ? button): satirical tasting cheat sheet, what to say by grape, winery crib notes, weekend rules, phone numbers.
+- **The Damage** (Plan or Ranking tab, or `#damage`): shared list of trip charges split between Jevan & Shawna and Meg & Josh (50/50 or one couple only), each couple’s share and payments, and who owes whom.
 
 ## Sharing between phones
 No accounts needed. Data syncs through a free Firebase Realtime Database:
