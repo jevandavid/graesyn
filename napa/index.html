@@ -92,6 +92,7 @@ nav.tabs button[aria-selected="true"]{color:var(--claret)}
 .chg .sm{font-size:14.5px;color:var(--muted)}
 .chg .sc{font-size:17px;font-weight:700}
 .ideas button{font-size:15px;padding:8px 12px}
+.ownlist{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
 h2.sec{font:700 15px/1 var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:6px 0 -6px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
 .mono{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums}
@@ -616,21 +617,18 @@ function renderRank(){
    main/charges/<id> = {t, c (cents), paid:"c1"|"c2", split:"even"|"c1"|"c2", at, note?}       */
 const COUPLES={c1:"Jevan & Shawna",c2:"Meg & Josh"};
 const CHARGE_IDEAS=[
- {t:"Apex Napa tour",c:125000,split:"even",note:"Overtime $125/hr after 6:45 PM. Add the driver tip separately."},
- {t:"Apex driver tip",split:"even"},
- {t:"The Lodge at Sonoma",split:"even",note:"If each couple paid their own room, use “That couple only.”"},
- {t:"Flights",split:"even"},
- {t:"Rental car",split:"even"},
- {t:"Gas",split:"even"},
- {t:"Domaine Carneros tasting",split:"even"},
- {t:"El Dorado Kitchen",split:"even"},
- {t:"Far Niente tasting",split:"even"},
- {t:"Auberge du Soleil lunch",split:"even"},
- {t:"Quintessa tasting",split:"even"},
- {t:"Saturday dinner",split:"even"},
- {t:"Plaza cocktails",split:"even"},
- {t:"Wine purchases",split:"c1",note:"Bottles are usually per couple. Pick whose they are."}
+ {t:"Apex Napa tour",c:125000,paid:"c1",split:"even",note:"Overtime $125/hr after 6:45 PM. Add the driver tip separately."},
+ {t:"Apex driver tip",paid:"c1",split:"even"},
+ {t:"Rental car",paid:"c1",split:"even"},
+ {t:"Gas",paid:"c1",split:"even"},
+ {t:"El Dorado Kitchen",paid:"c1",split:"even"},
+ {t:"Auberge du Soleil lunch",paid:"c1",split:"even"},
+ {t:"Saturday dinner",paid:"c1",split:"even"},
+ {t:"Plaza cocktails",paid:"c1",split:"even"},
+ {t:"Resort extras (bar, coffee, parking)",paid:"c1",split:"even"},
+ {t:"Wine bottles for Meg & Josh",paid:"c1",split:"c2",note:"Bottles on Jevan’s card that went home with Meg & Josh."}
 ];
+const ON_OWN=["Wine tastings (Domaine Carneros, Far Niente, Quintessa)","Hotel rooms at The Lodge","Airfare"];
 const money=c=>(c<0?"-":"")+"$"+(Math.abs(c)/100).toLocaleString("en-US",{minimumFractionDigits:Math.abs(c)%100?2:0,maximumFractionDigits:2});
 const charges=()=>Object.entries(S.main.charges||{}).map(([id,x])=>({id,...x})).filter(x=>x&&x.t).sort((a,b)=>(a.at||0)-(b.at||0));
 function shareOf(x,cp){const c=x.c||0;if(x.split==="even")return cp==="c1"?Math.floor(c/2):c-Math.floor(c/2);return x.split===cp?c:0}
@@ -647,7 +645,7 @@ function renderSplit(){
   if(!xs.length) h+=`<h3>Nothing owed yet</h3><p>Blissful ignorance. Add the charges below and the app works out who owes whom.</p>`;
   else if(Math.abs(T.net)<1) h+=`<h3>Perfectly even</h3><p>Nobody owes anybody. Frame this screen.</p>`;
   else{const from=T.net>0?"c2":"c1",to=T.net>0?"c1":"c2";
-    h+=`<h3>${COUPLES[from]} owe ${COUPLES[to]} ${money(Math.abs(T.net))}</h3><p>Settle up by Venmo, Zelle or one very expensive bottle.</p>`;}
+    h+=`<h3>${COUPLES[from]} owe ${COUPLES[to]} ${money(Math.abs(T.net))}</h3><p>Everything shared went on Jevan’s card. Settle up by Venmo, Zelle or one very expensive bottle.</p>`;}
   h+=`<div class="next"><span>Trip total so far</span><span class="mono">${money(T.total)}</span></div></section>`;
   h+=`<div class="pgrid">${["c1","c2"].map(cp=>`<div class="card"><h4>${COUPLES[cp]}</h4>
      <div class="kvs"><span>Their share</span><b class="mono">${money(T[cp].owes)}</b></div>
@@ -663,8 +661,9 @@ function renderSplit(){
   h+=`<div class="row" style="margin-top:10px"><button class="btn primary" data-addchg="" type="button">Add a charge</button></div></section>`;
   const have=new Set(xs.map(x=>x.t.toLowerCase()));
   const ideas=CHARGE_IDEAS.filter(i=>!have.has(i.t.toLowerCase()));
-  if(ideas.length) h+=`<h2 class="sec">Shortcuts (things we definitely paid for)</h2><div class="tags ideas">${ideas.map(i=>`<button type="button" data-idea="${CHARGE_IDEAS.indexOf(i)}">+ ${esc(i.t)}${i.c?` ${money(i.c)}`:""}</button>`).join("")}</div>`;
-  h+=`<p class="hint">Splits are between the two couples, not the four of us individually. Anyone can add or fix a charge, and everyone sees it live. Please don’t round in your own favor. We will notice.</p>`;
+  h+=`<h2 class="sec">Paid on our own (not in the split)</h2><section class="card"><ul class="ownlist">${ON_OWN.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="hint" style="margin:8px 0 0">Each couple covered these themselves, so nobody owes anybody for them.</p></section>`;
+  if(ideas.length) h+=`<h2 class="sec">Shortcuts (on Jevan’s card)</h2><div class="tags ideas">${ideas.map(i=>`<button type="button" data-idea="${CHARGE_IDEAS.indexOf(i)}">+ ${esc(i.t)}${i.c?` ${money(i.c)}`:""}</button>`).join("")}</div>`;
+  h+=`<p class="hint">New charges default to “paid by Jevan & Shawna, split 50/50,” because that’s what happened. Anyone can add or fix a charge, and everyone sees it live. Please don’t round in your own favor. We will notice.</p>`;
   return h;
 }
 function chargeSheet(id,idea){
