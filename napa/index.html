@@ -634,7 +634,7 @@ function renderSplit(){
   if(!xs.length) h+=`<h3>Nothing owed yet</h3><p>Blissful ignorance. Add the charges below and the app works out who owes whom.</p>`;
   else if(Math.abs(T.net)<1) h+=`<h3>Perfectly even</h3><p>Nobody owes anybody. Frame this screen.</p>`;
   else{const from=T.net>0?"c2":"c1",to=T.net>0?"c1":"c2";
-    h+=`<h3>${COUPLES[from]} owe ${COUPLES[to]} ${money(Math.abs(T.net))}</h3><p>Everything shared went on Jevan’s card. Settle up by Venmo, Zelle or one very expensive bottle.</p>`;}
+    h+=`<h3>${COUPLES[from]} owe ${COUPLES[to]} ${money(Math.abs(T.net))}</h3><p>Settle up by Venmo, Zelle or one very expensive bottle.</p>`;}
   h+=`<div class="next"><span>Trip total so far</span><span class="mono">${money(T.total)}</span></div></section>`;
   h+=`<div class="pgrid">${["c1","c2"].map(cp=>`<div class="card"><h4>${COUPLES[cp]}</h4>
      <div class="kvs"><span>Their share</span><b class="mono">${money(T[cp].owes)}</b></div>
@@ -652,12 +652,12 @@ function renderSplit(){
   const ideas=CHARGE_IDEAS.filter(i=>!have.has(i.t.toLowerCase()));
   h+=`<h2 class="sec">Paid on our own (not in the split)</h2><section class="card"><ul class="ownlist">${ON_OWN.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="hint" style="margin:8px 0 0">Each couple covered these themselves or split them on the spot, so nobody owes anybody for them.</p></section>`;
   if(ideas.length) h+=`<h2 class="sec">Shortcuts (on Jevan’s card)</h2><div class="tags ideas">${ideas.map(i=>`<button type="button" data-idea="${CHARGE_IDEAS.indexOf(i)}">+ ${esc(i.t)}${i.c?` ${money(i.c)}`:""}</button>`).join("")}</div>`;
-  h+=`<p class="hint">New charges default to “paid by Jevan & Shawna, split 50/50,” because that’s what happened. Anyone can add or fix a charge, and everyone sees it live. Please don’t round in your own favor. We will notice.</p>`;
   return h;
 }
 function chargeSheet(id,idea){
   const x=id?(S.main.charges||{})[id]:null;
-  const v=x||idea||{split:"even"};
+  const myCouple=(me==="Meg"||me==="Josh")?"c2":"c1";
+  const v=x||idea||{split:"even",paid:myCouple};
   let armed=false;
   openSheet(`<h3>${x?"Edit charge":"Add a charge"}</h3>
     <label>What<input class="field" id="ct" value="${esc(v.t||"")}" placeholder="e.g. Saturday dinner" autocomplete="off"></label>
