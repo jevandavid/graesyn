@@ -616,12 +616,7 @@ function renderRank(){
 /* ================= The Damage (charges per couple) =================
    main/charges/<id> = {t, c (cents), paid:"c1"|"c2", split:"even"|"c1"|"c2", at, note?}       */
 const COUPLES={c1:"Jevan & Shawna",c2:"Meg & Josh"};
-const CHARGE_IDEAS=[
- {t:"Apex Napa tour",c:125000,paid:"c1",split:"even",note:"Overtime $125/hr after 6:45 PM. Add the driver tip separately."},
- {t:"Apex driver tip",paid:"c1",split:"even"},
- {t:"Rental car",paid:"c1",split:"even"},
- {t:"Gas",paid:"c1",split:"even"}
-];
+const CHARGE_IDEAS=[];
 const ON_OWN=["Domaine Carneros tasting","Jevan & Shawna’s room at The Lodge (Meg & Josh’s room is in the charges above)","Airfare","Meals and Plaza cocktails (El Dorado Kitchen, Auberge du Soleil lunch, Saturday dinner), already split at the table","Wine purchases","Resort extras (bar, coffee, parking)"];
 const money=c=>(c<0?"-":"")+"$"+(Math.abs(c)/100).toLocaleString("en-US",{minimumFractionDigits:Math.abs(c)%100?2:0,maximumFractionDigits:2});
 const charges=()=>Object.entries(S.main.charges||{}).map(([id,x])=>({id,...x})).filter(x=>x&&x.t).sort((a,b)=>(a.at||0)-(b.at||0));
@@ -645,7 +640,7 @@ function renderSplit(){
      <div class="kvs"><span>Their share</span><b class="mono">${money(T[cp].owes)}</b></div>
      <div class="kvs"><span>Paid so far</span><b class="mono">${money(T[cp].paid)}</b></div></div>`).join("")}</div>`;
   h+=`<h2 class="sec">Charges</h2><section class="card">`;
-  if(!xs.length) h+=`<p class="hint" style="margin:0">No charges yet. Tap a shortcut below, or add your own.</p>`;
+  if(!xs.length) h+=`<p class="hint" style="margin:0">No charges yet. Tap “Add a charge.”</p>`;
   for(const x of xs){
     const sp=x.split==="even"?"Split 50/50":`${COUPLES[x.split]} only`;
     h+=`<button class="chg" data-chg="${x.id}" type="button"><span class="cl"><b>${esc(x.t)}</b><span class="sm">Paid by ${COUPLES[x.paid]||"?"} · ${sp}${x.note?` · ${esc(x.note)}`:""}</span>
